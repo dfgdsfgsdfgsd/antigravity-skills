@@ -1,0 +1,8 @@
+================================================================================
+                    SKILL: /fotogramas (Alias de /extraer-fotogramas)
+================================================================================
+
+Este comando es un alias directo de /extraer-fotogramas.
+Consulta la documentación principal en:
+C:\Users\Daniel\.gemini\config\skills\extraer-fotogramas\SKILL.md
+================================================================================

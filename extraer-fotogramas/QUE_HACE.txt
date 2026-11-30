@@ -1,0 +1,37 @@
+================================================================================
+          SKILL: /extraer-fotogramas (Motor Pro de Extracción de Cuadros)
+================================================================================
+
+¿QUÉ HACE ESTA SKILL?
+--------------------------------------------------------------------------------
+Diseña, genera, audita e implementa aplicaciones y suites completas de extracción 
+de fotogramas de video con FFmpeg y FastAPI para Windows y Web:
+1. Soporta 5 modos clave: cada X segundos, cada N cuadros, total exacto homogéneo, 
+   detección automática de cambios de escena y volcado completo 100%.
+2. Reproductor interactivo HTML5 con navegación cuadro a cuadro (◀ / ▶) y 
+   captura instantánea en alta resolución con la tecla C.
+3. Diálogos nativos de Windows para seleccionar archivos o carpetas directamente 
+   sin subir gigabytes por la red local.
+4. Exportación en PNG (sin pérdida), JPG (calidad ajustable) o WEBP.
+5. Galería interactiva con Lightbox modal, copiado al portapapeles, descarga 
+   en archivo .ZIP y apertura directa en el Explorador de Windows.
+6. Lanzador blindado iniciar.bat con CRLF, UTF-8 y protección anti-cierre.
+
+COMANDOS DISPONIBLES:
+--------------------------------------------------------------------------------
+- /extraer-fotogramas
+- /fotogramas
+- /extractor-video
+- /extraer-frames
+
+STACK COMPATIBLE:
+--------------------------------------------------------------------------------
+- Python 3.10+ (FastAPI, Uvicorn, Python-Multipart, Pillow)
+- FFmpeg 9.0+ & FFprobe (Pipeline nativo)
+- Frontend Web Vanilla (HTML5 Video API, CSS3 Glassmorphism, JS Async)
+- Windows 10 / 11 (Diálogos nativos y lanzador blindado)
+
+UBICACIÓN DE LA SKILL:
+--------------------------------------------------------------------------------
+C:\Users\Daniel\.gemini\config\skills\extraer-fotogramas\SKILL.md
+================================================================================
