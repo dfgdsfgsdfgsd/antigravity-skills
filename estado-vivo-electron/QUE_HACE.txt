@@ -1,0 +1,35 @@
+================================================================================
+              /estado-vivo-electron  (y alias /recuperar-stream)
+  Persistencia Live Electron, Purga Video sin Source Vacío y UI Dual Sincronizada
+================================================================================
+
+¿QUÉ HACE?
+Reúne los patrones de resiliencia para apps Electron con streaming HLS en vivo
+y vista dual (16:9 + 9:16): recupera automáticamente streams activos tras recargas,
+evita errores al conmutar MP4 <-> HLS, sincroniza el botón Play/Pause sin estados
+pegados, alinea badges flex y preserva %APPDATA% al renombrar la aplicación.
+
+PROBLEMAS QUE RESUELVE:
+1. Al recargar el renderer con FFmpeg activo, la UI pedía volver a conectar.
+2. Etiquetas <source src=""> o video.src="" antes de hls.attachMedia() rompían
+   Chromium al volver del clip al directo.
+3. Condicionar el texto del botón Play/Pause al estado del otro reproductor
+   dejaba el botón atascado en "Reanudar Directo" mientras ya reproducía.
+4. Badges flex desalineados verticalmente frente a texto con line-height por defecto.
+5. Cambiar package.json "name" al renombrar la app borraba localStorage y keys.
+
+SOLUCIÓN APLICADA:
+1. IPC 'get-stream-status' + limpieza de liveHlsProc en exit + auto-restore.
+2. Purga limpia (removeAttribute('src') + load(), sin <source src="">).
+3. Helper updatePlayPauseButtonUI() conectado a MANIFEST_PARSED, play/playing/pause.
+4. Contenedores inline-flex con line-height: 1 para encabezados y badges.
+5. Renombrado visible en productName/appId/UI conservando "name" de userData.
+
+COMANDOS DE DISPARO:
+- /estado-vivo-electron
+- /recuperar-stream
+
+ARCHIVOS DE LA SKILL:
+- C:\Users\Daniel\.gemini\config\skills\estado-vivo-electron\SKILL.md
+- C:\Users\Daniel\.gemini\config\skills\estado-vivo-electron\QUE_HACE.txt
+================================================================================

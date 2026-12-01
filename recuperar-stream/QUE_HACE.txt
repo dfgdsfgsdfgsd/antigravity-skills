@@ -1,0 +1,14 @@
+================================================================================
+              /recuperar-stream  (Alias de /estado-vivo-electron)
+  Recuperación Automática de Streams en Vivo y Conmutación Limpia en Electron
+================================================================================
+
+¿QUÉ HACE?
+Alias directo de /estado-vivo-electron para recuperar flujos FFmpeg HLS activos
+tras recargas de Electron, limpiar elementos <video> sin <source src=""> vacío
+y mantener sincronizados los controles Play/Pause y barras de reproducción.
+
+ARCHIVOS:
+- C:\Users\Daniel\.gemini\config\skills\estado-vivo-electron\SKILL.md
+- C:\Users\Daniel\.gemini\config\skills\recuperar-stream\SKILL.md
+================================================================================

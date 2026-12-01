@@ -45,13 +45,12 @@ function purgeVideoElement(videoEl, hlsInstance) {
     } catch (e) {}
   }
 
-  // 2. Limpieza completa de fuentes directas y buffers
+  // 2. Limpieza completa de fuentes directas y buffers (sin asignar src='', que resuelve al documento HTML)
   try {
     videoEl.pause();
     videoEl.removeAttribute('src');
     videoEl.srcObject = null;
-    videoEl.src = '';
-    videoEl.load(); // Fuerza al pipeline de Chromium a descargar decodificadores
+    videoEl.load(); // Fuerza al pipeline de Chromium a descargar decodificadores sin dejar <source src=""> vacío en el DOM
   } catch (e) {}
 
   videoEl.loop = false;
