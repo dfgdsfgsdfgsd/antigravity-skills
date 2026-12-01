@@ -1,0 +1,41 @@
+================================================================================
+         /subtitulos-ia-contexto (Alias: /whisper-gemini-clips)
+================================================================================
+
+¿QUÉ HACE ESTA SKILL?
+Blindaje completo para sistemas de transcripción y copywriting viral con IA:
+evita que se mezclen subtítulos entre clips, previene colas zombis de Whisper
+en CPU, extrae contexto narrativo previo al corte y conecta Google Gemini API
+en modo JSON estructurado.
+
+--------------------------------------------------------------------------------
+CARACTERÍSTICAS TÉCNICAS:
+--------------------------------------------------------------------------------
+1. COLA ÚNICA DE WHISPER + CACHÉ EN DISCO (0 MS):
+   Cancela cualquier proceso transcriber.py previo al cambiar de clip, guarda
+   trans_<id>.json y meta_<id>.json en disco para cargas instantáneas y valida
+   onnxruntime antes de activar vad_filter.
+
+2. AISLAMIENTO ANTI-MEZCLA EN FRONTEND:
+   Limpia subtítulos, transcripción y metadatos al instante de cambiar de video
+   e incluye guardas post-await (activeClipId === targetClipId) anti-carrera.
+
+3. CONTEXTO NARRATIVO PREVIO PARA IA:
+   Extrae hasta 90s de audio anterior al clip (-vn -c:a copy) sin duplicar el
+   propio clip, entregando el setup + remate + título real del directo a Gemini.
+
+4. GEMINI AI ESTRUCTURADO (CON FALLBACK LOCAL):
+   Usa gemini-3.5-flash / gemini-3.1-flash-lite / gemini-2.5-flash con JSON
+   estricto y emojis variados contextuales, y modal nativo in-app para API Key.
+
+--------------------------------------------------------------------------------
+COMANDOS DE ACTIVACIÓN:
+--------------------------------------------------------------------------------
+- /subtitulos-ia-contexto
+- /whisper-gemini-clips
+
+--------------------------------------------------------------------------------
+STACK COMPATIBLE:
+--------------------------------------------------------------------------------
+Node.js (Electron / Express) + Python 3.10+ (faster-whisper, requests) + FFmpeg
+================================================================================

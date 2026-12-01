@@ -1,0 +1,8 @@
+================================================================================
+         /whisper-gemini-clips (Alias de /subtitulos-ia-contexto)
+================================================================================
+
+Este comando es un alias directo de /subtitulos-ia-contexto.
+Consulta la ficha técnica completa en:
+C:\Users\Daniel\.gemini\config\skills\subtitulos-ia-contexto\QUE_HACE.txt
+================================================================================

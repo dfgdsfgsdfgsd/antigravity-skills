@@ -43,22 +43,23 @@ with yt_dlp.YoutubeDL(ydl_opts) as ydl:
     # Extrae requested_formats[0] (video) y requested_formats[1] (audio)
 ```
 
-### Paso 2: Ingesta en Buffer Rodante HLS Ultrarrápido (Escritura Atómica con temp_file)
-Ejecutar un único subproceso FFmpeg de fondo con eliminación automática y copia directa de flujo (-c:v copy) a 0% CPU:
+### Paso 2: Ingesta en Buffer Rodante HLS Ultrarrápido (Escritura Atómica + Keyframes Reales)
+Ejecutar un único subproceso FFmpeg de fondo con auto-reconexión, mapeo explícito, alineación estricta por keyframes e ingesta sin re-codificar (`-c:v copy`):
 ```bash
 ffmpeg -y \
-  -i "<VIDEO_URL>" \
-  -i "<AUDIO_URL>" \
+  -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 5 -i "<VIDEO_URL>" \
+  -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 5 -i "<AUDIO_URL>" \
+  -map 0:v:0 -map 1:a:0? \
   -c:v copy -c:a aac \
   -f hls \
   -hls_time 2 \
   -hls_list_size 60 \
-  -hls_flags delete_segments+split_by_time+temp_file \
+  -hls_flags delete_segments+temp_file+independent_segments \
   "buffer/live_hls/live.m3u8"
 ```
 * **Escritura Atómica (`temp_file`):** FFmpeg escribe en un archivo `.tmp` y lo renombra solo al finalizar, evitando que el reproductor lea fragmentos truncos y se congele.
-* **Alineación de Keyframes (`-hls_time 2`):** Sincronizado con la cadencia de I-frames nativa de YouTube/Twitch (2s).
-* **0% de Consumo CPU:** `-c:v copy` evita transcodificar en CPU, produciendo fragmentos en 10ms.
+* **Segmentación por Keyframes Reales (`independent_segments`, SIN `split_by_time`):** Con `-c:v copy`, **PROHIBIDO usar `split_by_time`**, ya que corta archivos `.ts` a mitad de GOP sin fotograma clave IDR (`non-existing PPS 0 referenced / no frame!`) y deja hasta 3 segundos de video congelado al cortar clips. Sin `split_by_time`, FFmpeg espera al siguiente keyframe para rotar el `.ts`.
+* **0% de Consumo CPU:** `-c:v copy` evita transcodificar en CPU, produciendo fragmentos en milisegundos.
 
 ### Paso 3: Servidor HTTP Local con Soporte de Rangos (206 Partial Content)
 Exponer el directorio `buffer/live_hls/` con cabeceras `Accept-Ranges: bytes` y `Content-Length` exactas para evitar que el pipeline de video de Chromium se vacíe.
@@ -94,33 +95,42 @@ videoPlayer.addEventListener("timeupdate", () => {
 });
 ```
 
-### Paso 5: Clipping Instantáneo en ~0.2 Segundos (Stream Copy Concat)
+### Paso 5: Clipping Instantáneo en ~0.2 Segundos (Stream Copy Concat + Auto-Alineación t=0)
 Al pulsar **F9** o detener grabación manual:
 1. Listar los archivos locales `.ts` generados en `buffer/live_hls/` ordenados por fecha.
-2. Seleccionar los últimos $N$ segmentos según los segundos requeridos (ej. 30 segmentos para 30 s).
+2. Leer las etiquetas `#EXTINF:<duracion>` en `live.m3u8` para acumular exactamente los últimos `durationSec` segundos reales (ya que sin `split_by_time` cada segmento puede durar entre 2s y 5s según los keyframes del directo).
 3. Escribir lista temporal `concat.txt`:
    ```
    file 'D:/vivo/buffer/live_hls/live120.ts'
    file 'D:/vivo/buffer/live_hls/live121.ts'
    ...
    ```
-4. Concatenar en milisegundos sin re-codificar con alineación estricta de timestamps desde t=0:
+4. Concatenar en milisegundos sin re-codificar con alineación de timestamps desde t=0:
    ```bash
    ffmpeg -y -f concat -safe 0 -i concat.txt -c copy -fflags +genpts -avoid_negative_ts make_zero -movflags +faststart clip_timestamp.mp4
    ```
    > [!IMPORTANT]
-   > Las banderas `-fflags +genpts -avoid_negative_ts make_zero -movflags +faststart` son **obligatorias**. Sin ellas, los fragmentos MPEG-TS conservan sus marcas PTS originales desfasadas, provocando que el audio arranque de inmediato pero el video quede congelado/pausado durante los primeros 2 a 4 segundos.
-
-5. Generar miniatura en 1 frame:
+   > Las banderas `-fflags +genpts -avoid_negative_ts make_zero -movflags +faststart` son **obligatorias**.
+5. **Verificación y Recorte de Arranque Solo-Audio (`ffprobe` t=0):**
+   Incluso con `make_zero`, si en el primer `.ts` el audio arranca antes del primer keyframe IDR del video, el MP4 resultante tendrá `audio.start_time = 0.000` y `video.start_time = 1.5s–3.0s` (provocando que **las ondas de audio se muevan mientras el video permanece pausado/congelado** al abrir el clip). Verifica siempre con `ffprobe`:
    ```bash
-   ffmpeg -y -i clip_timestamp.mp4 -ss 00:00:01 -vframes 1 -q:v 2 thumb_timestamp.jpg
+   ffprobe -v error -show_entries stream=codec_type,start_time -of json clip_timestamp.mp4
+   ```
+   Si `video.start_time - audio.start_time > 0.12`, recorta instantáneamente sin re-codificar desde el primer fotograma real:
+   ```bash
+   ffmpeg -y -i clip_timestamp.mp4 -ss <video_start_time> -c copy -avoid_negative_ts make_zero -movflags +faststart clip_aligned.mp4
+   ```
+6. Generar miniatura en 1 frame sobre el clip ya alineado:
+   ```bash
+   ffmpeg -y -i clip_timestamp.mp4 -ss 00:00:00.5 -vframes 1 -q:v 2 thumb_timestamp.jpg
    ```
 
 ---
 
 ## 🛡️ Protocolo Anti-Regresión
 
-1. **Limpieza Previa:** Antes de arrancar un nuevo directo, terminar el proceso FFmpeg anterior y vaciar la carpeta `live_hls/` para evitar que fragmentos viejos corrompan la nueva lista de reproducción.
-2. **Espera de Generación:** Al iniciar la conexión, aguardar 2 a 3 segundos hasta que `live.m3u8` tenga al menos 1 fragmento antes de responder al frontend.
-3. **Persistencia del Monitor:** Al reproducir un clip en el móvil vertical, el reproductor panorámico izquierdo **nunca debe detenerse** para que el usuario no pierda el hilo del directo en vivo.
-4. **Desfase Audio/Video en Concat (PTS Gap):** Nunca ejecutes `ffmpeg -f concat -c copy` sin `-fflags +genpts -avoid_negative_ts make_zero -movflags +faststart`. De lo contrario, el contenedor MP4 resultante tendrá un desfase de inicio donde el espectro de audio se mueve pero la imagen de video queda en pausa durante 2 a 4 segundos.
+1. **Limpieza Previa:** Antes de arrancar un nuevo directo, terminar el proceso FFmpeg anterior (`taskkill /F /T /PID` en Windows) y vaciar la carpeta `live_hls/` para evitar que fragmentos viejos corrompan la nueva lista de reproducción.
+2. **Espera de Generación:** Al iniciar la conexión, aguardar hasta que `live.m3u8` tenga al menos 1 fragmento antes de responder al frontend.
+3. **Prohibido `split_by_time` con `-c:v copy`:** Cortar segmentos `.ts` por reloj ignora los I-frames y genera fotogramas corruptos (`non-existing PPS 0 referenced`). Usar siempre `delete_segments+temp_file+independent_segments`.
+4. **Desfase Audio/Video en Concat (Video congelado con audio activo):** Nunca confíes a ciegas en `-avoid_negative_ts make_zero`; valida `start_time` de video vs audio con `ffprobe` y recorta si `vStart - aStart > 0.12s`.
+5. **Decodificador Limpio en Frontend:** Al cargar el clip en `<video>`, ejecutar `pause(); removeAttribute('src'); srcObject = null; load();` antes de asignar el `.mp4`, y aguardar a `loadeddata` en ambos reproductores antes de `.play()`.

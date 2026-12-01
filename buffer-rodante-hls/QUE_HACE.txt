@@ -21,10 +21,11 @@ CARACTERÍSTICAS TÉCNICAS:
    servidor HTTP local vía Hls.js con un reloj maestro que bloquea desfases
    mayores a 80 milisegundos.
 
-3. CORTE INSTANTÁNEO CON STREAM COPY (-c copy):
-   Al presionar F9 o detener una grabación, toma los últimos N fragmentos .ts
-   del buffer local y los une en 0.2 segundos sin tocar el CPU ni esperar
-   descargas de red.
+3. CORTE INSTANTÁNEO Y ALINEACIÓN t=0 CON STREAM COPY (-c copy):
+   Al presionar F9 o detener una grabación, toma los últimos fragmentos .ts
+   segmentados por keyframes (independent_segments, sin split_by_time), los
+   une en 0.2s y valida con ffprobe que video y audio arranquen exactos en
+   t=0.000s (eliminando pausas iniciales de imagen con audio activo).
 
 --------------------------------------------------------------------------------
 COMANDOS DE ACTIVACIÓN:
