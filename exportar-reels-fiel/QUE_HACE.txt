@@ -1,0 +1,13 @@
+================================================================================
+              /exportar-reels-fiel  (Alias de /overlay-reels-ass)
+     Exportación 9:16 Fiel al Simulador DOM con Pillow, Libass y FFmpeg
+================================================================================
+
+¿QUÉ HACE?
+Alias directo de /overlay-reels-ass para renderizar títulos/emojis idénticos
+al visor 9:16, subtítulos ASS sin doble apilado y paneos dinámicos sin error -22.
+
+ARCHIVOS:
+- C:\Users\Daniel\.gemini\config\skills\overlay-reels-ass\SKILL.md
+- C:\Users\Daniel\.gemini\config\skills\exportar-reels-fiel\SKILL.md
+================================================================================

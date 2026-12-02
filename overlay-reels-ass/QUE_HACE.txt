@@ -1,0 +1,29 @@
+================================================================================
+              /overlay-reels-ass  (y alias /exportar-reels-fiel)
+  Overlay PNG Fiel al Panel 2, Subtítulos ASS sin Solape y Paneo Plano FFmpeg
+================================================================================
+
+¿QUÉ HACE?
+Garantiza que los Reels 9:16 exportados con FFmpeg coincidan visualmente con
+el simulador DOM (título redondeado con barra de acento, emojis a color sin
+cuadros tofu, subtítulos dinámicos sobre caja oscura) y elimina fallos de
+exportación de 0 bytes en trayectorias largas de paneo.
+
+PROBLEMAS QUE RESUELVE:
+1. drawtext de FFmpeg usa fuente serif, bordes rectos y dibuja '□' en emojis.
+2. Timestamps idénticos de Whisper apilan dos subtítulos uno encima del otro.
+3. Más de 100 'if(lt(...))' anidados en crop= provocan error -22 (0 bytes).
+
+SOLUCIÓN APLICADA:
+1. Overlay RGBA 1080x1920 con Pillow (segoeuib.ttf + seguiemj.ttf color).
+2. Normalizador secuencial ASS (zero-overlap) + BorderStyle=3 + fallback texto.
+3. Expresión crop plana gte*lt limitada a 60 nodos + limpieza de 0 bytes.
+
+COMANDOS DE DISPARO:
+- /overlay-reels-ass
+- /exportar-reels-fiel
+
+ARCHIVOS DE LA SKILL:
+- C:\Users\Daniel\.gemini\config\skills\overlay-reels-ass\SKILL.md
+- C:\Users\Daniel\.gemini\config\skills\overlay-reels-ass\QUE_HACE.txt
+================================================================================
