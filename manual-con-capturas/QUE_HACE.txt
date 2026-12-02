@@ -1,0 +1,13 @@
+================================================================================
+            /manual-con-capturas (Alias de /manual-visual)
+    Manual de Usuario Ilustrado con Capturas Reales (.md + .docx)
+================================================================================
+
+¿QUÉ HACE?
+Alias directo de /manual-visual. Captura pantallas reales de la interfaz de
+usuario, genera un mapa numerado con Pillow y compila el manual ilustrado en
+Markdown y Word (.docx).
+
+COMANDO PRINCIPAL:
+- /manual-visual -> C:\Users\Daniel\.gemini\config\skills\manual-visual\SKILL.md
+================================================================================

@@ -1,0 +1,26 @@
+================================================================================
+              /manual-visual  (y alias /manual-con-capturas)
+    Manual de Usuario Ilustrado con Capturas Reales (.md + .docx)
+================================================================================
+
+¿QUÉ HACE?
+Audita la interfaz y atajos reales de la aplicación, captura pantallas
+auténticas en modo offscreen de Electron (sin levantar puertos ni tocar código),
+dibuja un mapa numerado de zonas con Pillow y compila un Manual de Usuario
+completo en Markdown y Word (.docx) con las capturas incrustadas.
+
+FLUJO DE EJECUCIÓN:
+1. Audita HTML/JS/main para extraer textos literales de botones y atajos.
+2. Captura 4-5 estados reales en Electron offscreen (assets/screenshots/*.png).
+3. Anota 01_mapa_interfaz.png con Pillow usando coordenadas relativas al DPI.
+4. Genera MANUAL_USUARIO_<APP>.md + .docx (md_to_docx.py) y blinda .gitignore.
+5. Verifica que las imágenes quedaron embebidas dentro del .docx.
+
+COMANDOS DE DISPARO:
+- /manual-visual
+- /manual-con-capturas
+
+ARCHIVOS DE LA SKILL:
+- C:\Users\Daniel\.gemini\config\skills\manual-visual\SKILL.md
+- C:\Users\Daniel\.gemini\config\skills\manual-visual\QUE_HACE.txt
+================================================================================
