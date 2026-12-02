@@ -49,10 +49,14 @@ Crear un script temporal **en la carpeta scratch** (sin ensuciar el repositorio 
    - Espere dos `requestAnimationFrame`, dispare `win.webContents.invalidate()`, espere a que incremente `paintCount` + `500 ms` de asentamiento para transiciones CSS y guarde `latestImage.toPNG()` en `assets/screenshots/`.
 4. **Inspección visual obligatoria:** abrir cada `.png` generado para verificar que no haya frames repetidos de un modal anterior ni textos `Invalid Date` o listas vacías.
 
-### Paso 3: Crear Mapa Numerado de la Interfaz con Pillow (`01_mapa_interfaz.png`)
-1. Cargar la captura base con Pillow y leer las dimensiones reales `w, h = img.size` *(en Windows con escalado DPI 125% una ventana `1400x860` genera `1750x1030`)*.
-2. Dibujar badges numerados (`1`, `2`, `3`...) usando **coordenadas proporcionales** `(w * fx, h * fy)` con aro oscuro exterior y relleno de alto contraste.
-3. Volver a abrir `01_mapa_interfaz.png` para confirmar que ningún círculo tapa textos o íconos importantes.
+### Paso 3: Crear Mapa Numerado y Recortes Específicos por Sección con Pillow
+1. Cargar la captura completa con Pillow y leer las dimensiones reales `w, h = img.size` *(en Windows con escalado DPI 125% una ventana `1400x860` genera `1750x1030`)*.
+2. **Vista panorámica (`01_mapa_interfaz.png`):** dibujar badges numerados (`1`, `2`, `3`...) usando **coordenadas proporcionales** `(w * fx, h * fy)` con aro oscuro exterior y relleno de alto contraste.
+3. **Recortes dedicados por sección (clave para Word):** además del mapa general, recortar en imágenes separadas cada zona clave para que el texto y los botones se vean grandes y legibles al insertarse en DOCX:
+   - Barra superior dividida en bloques funcionales (`02a_...`, `02b_...`).
+   - Cada panel de trabajo individual (`04_panel1_...`, `05_panel2_...`, `06a/06b_panel3_...`).
+   - Modales recortados ajustadamente alrededor de su tarjeta, eliminando márgenes oscuros vacíos alrededor.
+4. Volver a abrir todas las imágenes recortadas para confirmar que ningún círculo tapa textos y no quedaron bordes cortados o píxeles de paneles vecinos.
 
 ### Paso 4: Redactar el Manual Dual (`.md` + `.docx`) y Blindar `.gitignore`
 1. Escribir `MANUAL_USUARIO_<NOMBRE>.md` con tabla mapeada a los números de `01_mapa_interfaz.png`, paso a paso ilustrado con `![Descripción](assets/screenshots/...)`, nota de Windows SmartScreen y tabla final de atajos de teclado verificados.

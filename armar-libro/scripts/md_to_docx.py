@@ -175,7 +175,7 @@ def convert_md_to_docx(md_path, docx_path=None):
                     p_cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
                     p_cap.paragraph_format.space_before = Pt(2)
                     p_cap.paragraph_format.space_after = Pt(12)
-                    r_cap = p_cap.add_run("📊 Diagrama Visual de Arquitectura de Flujo")
+                    r_cap = p_cap.add_run("Diagrama visual de arquitectura de flujo")
                     r_cap.italic = True
                     r_cap.font.name = "Arial"
                     r_cap.font.size = Pt(8.5)
@@ -250,14 +250,26 @@ def convert_md_to_docx(md_path, docx_path=None):
                     p_img.paragraph_format.space_before = Pt(10)
                     p_img.paragraph_format.space_after = Pt(2)
                     run_img = p_img.add_run()
-                    run_img.add_picture(str(img_file), width=Inches(5.8))
+                    pic_w = Inches(5.8)
+                    try:
+                        from PIL import Image as _PILImage
+                        with _PILImage.open(str(img_file)) as _im:
+                            iw, ih = _im.size
+                        if iw > 0 and ih > 0:
+                            scale = min(5.8 / iw, 5.8 / ih)
+                            # Mantener escala por pulgada (no superar 5.8" de ancho ni 5.8" de alto)
+                            if (5.8 * ih / iw) > 5.8:
+                                pic_w = Inches(5.8 * iw / ih)
+                    except Exception:
+                        pass
+                    run_img.add_picture(str(img_file), width=pic_w)
 
                     if caption:
                         p_cap = doc.add_paragraph()
                         p_cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
                         p_cap.paragraph_format.space_before = Pt(2)
                         p_cap.paragraph_format.space_after = Pt(12)
-                        r_cap = p_cap.add_run(f"📊 {caption}")
+                        r_cap = p_cap.add_run(caption)
                         r_cap.italic = True
                         r_cap.font.name = "Arial"
                         r_cap.font.size = Pt(8.5)
