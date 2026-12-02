@@ -1,0 +1,29 @@
+================================================================================
+       /telemetria-freemium-dia1  (y alias /bienvenida-freemium)
+     Onboarding Día 1 (24 h sin marca) + Telemetría Acumulativa en Sheets
+================================================================================
+
+¿QUÉ HACE?
+Combina un regalo automático de bienvenida las primeras 24 horas desde la
+primera instalación (8 capturas, 8 exports y MP4 sin marca de agua) con
+transición automática a modo FREE base desde el Día 2 (3/3 con marca de agua
+al exportar y banner discreto solo al agotar cupo), más telemetría histórica
+real acumulada por máquina hacia Google Sheets.
+
+FLUJO PRINCIPAL:
+1. Ventana 24 h anti-rollback basada en first_installed_at (telemetry_machine.json).
+2. Día 1: cuotas 8/8/8 + skipExportWatermark sin regalar PRO ilimitado.
+3. Día 2+: cuotas 3/3/3 + marca de agua al exportar + banner horizontal al límite.
+4. Acumulación sin doble conteo de total_uptime_sec, total_clips_cut y
+   total_reels_exported + envío rápido session_end al cerrar (max 1.5 s).
+5. Google Apps Script con LockService: Bitácora cronológica + "Resumen Máquinas"
+   (1 fila única consolidada por cada PC).
+
+COMANDOS DE DISPARO:
+- /telemetria-freemium-dia1
+- /bienvenida-freemium
+
+ARCHIVOS DE LA SKILL:
+- C:\Users\Daniel\.gemini\config\skills\telemetria-freemium-dia1\SKILL.md
+- C:\Users\Daniel\.gemini\config\skills\telemetria-freemium-dia1\QUE_HACE.txt
+================================================================================

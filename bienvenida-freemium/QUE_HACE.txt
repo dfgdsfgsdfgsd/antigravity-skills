@@ -1,0 +1,12 @@
+================================================================================
+              /bienvenida-freemium (Alias de /telemetria-freemium-dia1)
+================================================================================
+
+¿QUÉ HACE?
+Alias de /telemetria-freemium-dia1. Configura regalo de bienvenida Día 1 (24 h
+con cuotas 8/8 y exportaciones sin marca de agua) + transición automática al Día
+2+ (3/3 con marca) + telemetría acumulada por PC con resumen en Google Sheets.
+
+VER SKILL PRINCIPAL:
+- C:\Users\Daniel\.gemini\config\skills\telemetria-freemium-dia1\SKILL.md
+================================================================================
