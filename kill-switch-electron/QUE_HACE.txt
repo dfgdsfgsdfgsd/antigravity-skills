@@ -13,9 +13,12 @@ CARACTERÍSTICAS PRINCIPALES:
 3. Actualización Forzada: Bloquea versiones antiguas descontinuadas.
 4. Pantalla de Bloqueo Infranqueable: Modal con desenfoque de fondo que
    impide la interacción y muestra el Machine ID para soporte técnico.
-5. Persistencia Anti-Bypass: Si la máquina ya fue bloqueada, permanece
-   bloqueada aunque el usuario corte el cable de red o desconecte el WiFi.
-6. Auto-Desbloqueo: Al remover el bloqueo en GitHub, la app se reactiva sola.
+5. Persistencia Anti-Bypass: Bloqueo persistente offline + Lease PRO máximo
+   de 30 min en RAM (anti-firewall) + lectura sin caché vía Gist API.
+6. Vencimiento Mensual y Blindaje FREE: Soporte { id, exp } en pro_machines,
+   setContentProtection(!isPro) contra OBS/Game Bar, marca de agua en vista
+   previa y topes diarios en captura, IA y exportación.
+7. Auto-Desbloqueo: Al remover el bloqueo en GitHub, la app se reactiva sola.
 
 STACK COMPATIBLE:
 - Node.js + Electron (Windows, macOS, Linux).

@@ -1,0 +1,27 @@
+================================================================================
+        /proteger-freemium-electron  (y alias /blindar-freemium)
+       Blindaje Anti-Bypass Freemium + Control PRO Temporal en Electron
+================================================================================
+
+¿QUÉ HACE?
+Cierra las brechas de evasión en apps Freemium/PRO de Electron: bloquea
+grabadores de pantalla en FREE (setContentProtection), añade marca de agua
+en vista previa, impone cuotas diarias en captura/IA/export, caduca la sesión
+PRO en RAM ante bloqueos por Firewall (Lease 30 min), evita caché CDN vía
+Gist API y agrega vencimiento mensual automático ({ id, exp }).
+
+CAPAS DE PROTECCIÓN:
+1. mainWindow.setContentProtection(!isPro) -> OBS/Game Bar ven negro en FREE.
+2. Marca de agua en vista previa (9:16) mientras !isPro.
+3. Cuotas diarias en captura, Whisper IA y exportación (daily_usage.json).
+4. Lease PRO en RAM (30 min) + fetch directo a api.github.com/gists/<id>.
+5. Expiración automática por fecha (exp: YYYY-MM-DD) desde admin.html.
+
+COMANDOS DE DISPARO:
+- /proteger-freemium-electron
+- /blindar-freemium
+
+ARCHIVOS DE LA SKILL:
+- C:\Users\Daniel\.gemini\config\skills\proteger-freemium-electron\SKILL.md
+- C:\Users\Daniel\.gemini\config\skills\proteger-freemium-electron\QUE_HACE.txt
+================================================================================

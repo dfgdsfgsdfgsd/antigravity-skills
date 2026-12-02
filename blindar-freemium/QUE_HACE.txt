@@ -1,0 +1,13 @@
+================================================================================
+          /blindar-freemium (Alias de /proteger-freemium-electron)
+       Blindaje Anti-Bypass Freemium + Control PRO Temporal en Electron
+================================================================================
+
+¿QUÉ HACE?
+Alias directo de /proteger-freemium-electron. Bloquea captura de pantalla en
+FREE, marca vista previa, aplica topes diarios en captura/IA/export y fuerza
+caducidad PRO en RAM (anti-firewall) + vencimiento mensual en Gist.
+
+COMANDO PRINCIPAL:
+- /proteger-freemium-electron -> C:\Users\Daniel\.gemini\config\skills\proteger-freemium-electron\SKILL.md
+================================================================================
