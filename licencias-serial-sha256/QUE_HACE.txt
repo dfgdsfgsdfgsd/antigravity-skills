@@ -1,0 +1,24 @@
+================================================================================
+        /licencias-serial-sha256  (y alias /blindar-licencia-electron)
+  Licencias Seriales Ligadas a Hardware con SHA-256 y Hardening en Electron
+================================================================================
+
+¿QUÉ HACE?
+Transforma IDs de máquina técnicos en códigos seriales comerciales limpios
+(TWRS-XXXX-XXXX-XXXX), protege las listas PRO/bloqueo del Gist público con
+hash SHA-256, simplifica el modal de licencia para usuarios finales y endurece
+la compilación de producción con ASAR y bloqueo de DevTools.
+
+POR QUÉ ES MEJOR QUE CLAVES SUELTAS:
+- Sin servidor propio, las claves sueltas en un Gist se pueden filtrar o reusar.
+- El serial ligado al equipo + sha256: garantiza licencias 1-a-1 por PC sin
+  exponer códigos reales en el JSON público.
+
+COMANDOS DE DISPARO:
+- /licencias-serial-sha256
+- /blindar-licencia-electron
+
+ARCHIVOS DE LA SKILL:
+- C:\Users\Daniel\.gemini\config\skills\licencias-serial-sha256\SKILL.md
+- C:\Users\Daniel\.gemini\config\skills\licencias-serial-sha256\QUE_HACE.txt
+================================================================================

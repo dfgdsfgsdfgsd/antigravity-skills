@@ -1,0 +1,14 @@
+================================================================================
+      /blindar-licencia-electron  (Alias de /licencias-serial-sha256)
+     Serialización de Machine ID, Cifrado SHA-256 en Gist y Hardening ASAR
+================================================================================
+
+¿QUÉ HACE?
+Alias directo de /licencias-serial-sha256 para implementar seriales ligados al
+hardware, validación sha256: antifiltración, UI limpia de licencia y bloqueo de
+DevTools / exclusión de admin/ en Electron.
+
+ARCHIVOS:
+- C:\Users\Daniel\.gemini\config\skills\licencias-serial-sha256\SKILL.md
+- C:\Users\Daniel\.gemini\config\skills\blindar-licencia-electron\SKILL.md
+================================================================================
