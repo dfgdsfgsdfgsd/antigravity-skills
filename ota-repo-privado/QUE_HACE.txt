@@ -1,0 +1,14 @@
+================================================================================
+              /ota-repo-privado  (Alias de /ota-dual-repo)
+     Actualizaciones Automáticas OTA sin Hacer Público tu Código Fuente
+================================================================================
+
+¿QUÉ HACE?
+Alias directo de /ota-dual-repo para configurar electron-builder y
+electron-updater usando un repositorio privado para el código y un repositorio
+público vacío exclusivo para GitHub Releases (.exe + .blockmap + latest.yml).
+
+ARCHIVOS:
+- C:\Users\Daniel\.gemini\config\skills\ota-dual-repo\SKILL.md
+- C:\Users\Daniel\.gemini\config\skills\ota-repo-privado\SKILL.md
+================================================================================

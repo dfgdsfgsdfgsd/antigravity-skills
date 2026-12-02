@@ -1,0 +1,25 @@
+================================================================================
+              /ota-dual-repo  (y alias /ota-repo-privado)
+   Actualizaciones OTA Gratis ($0) sin Exponer tu Código Fuente en GitHub
+================================================================================
+
+¿QUÉ HACE?
+Separa el repositorio privado de código fuente de un segundo repositorio
+público exclusivo para Releases (.exe, .blockmap y latest.yml), permitiendo
+auto-actualizaciones OTA con electron-updater sin regalar tu código ni
+exponer tokens.
+
+FLUJO DE PUBLICACIÓN:
+1. Código fuente -> Repo PRIVADO.
+2. package.json build.publish -> Repo PÚBLICO (<app>-releases).
+3. En cada nueva versión (v1.0.1): subir .exe + .blockmap + latest.yml a
+   GitHub Releases del repo público.
+
+COMANDOS DE DISPARO:
+- /ota-dual-repo
+- /ota-repo-privado
+
+ARCHIVOS DE LA SKILL:
+- C:\Users\Daniel\.gemini\config\skills\ota-dual-repo\SKILL.md
+- C:\Users\Daniel\.gemini\config\skills\ota-dual-repo\QUE_HACE.txt
+================================================================================
