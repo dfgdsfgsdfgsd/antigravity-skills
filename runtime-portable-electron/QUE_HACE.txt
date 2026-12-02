@@ -1,0 +1,13 @@
+================================================================================
+     /runtime-portable-electron  (Alias de /empaquetar-electron-python-ffmpeg)
+   Runtime Portable Zero-Dependencies para Electron + Python + FFmpeg (.exe)
+================================================================================
+
+¿QUÉ HACE?
+Alias directo de /empaquetar-electron-python-ffmpeg para desacoplar rutas de
+app.asar e incrustar Python embebido + FFmpeg portables en electron-builder.
+
+ARCHIVOS:
+- C:\Users\Daniel\.gemini\config\skills\empaquetar-electron-python-ffmpeg\SKILL.md
+- C:\Users\Daniel\.gemini\config\skills\runtime-portable-electron\SKILL.md
+================================================================================

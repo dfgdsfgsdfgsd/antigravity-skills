@@ -1,0 +1,28 @@
+================================================================================
+   /empaquetar-electron-python-ffmpeg  (y alias /runtime-portable-electron)
+  Empaquetado ASAR-Safe y Runtime Portable (Python + FFmpeg) para Electron
+================================================================================
+
+¿QUÉ HACE?
+Prepara proyectos Electron con workers Python y FFmpeg para compilar un
+instalador .exe autónomo que funcione en cualquier Windows limpio sin pedir
+al usuario instalar dependencias externas.
+
+PROBLEMAS QUE RESUELVE:
+1. Escritura en __dirname falla dentro de app.asar / Program Files.
+2. python.exe no puede leer scripts .py empaquetados dentro de app.asar.
+3. PCs limpias no tienen ffmpeg, ffprobe ni Python + librerías de IA/video.
+
+SOLUCIÓN APLICADA:
+1. userData / Videos para escritura + process.resourcesPath para scripts/bins.
+2. preparar_runtime_portable.ps1 (FFmpeg Essentials + Python 3.12 Embeddable).
+3. extraResources, icono multi-resolución .ico y verifyRuntimeEnvironment().
+
+COMANDOS DE DISPARO:
+- /empaquetar-electron-python-ffmpeg
+- /runtime-portable-electron
+
+ARCHIVOS DE LA SKILL:
+- C:\Users\Daniel\.gemini\config\skills\empaquetar-electron-python-ffmpeg\SKILL.md
+- C:\Users\Daniel\.gemini\config\skills\empaquetar-electron-python-ffmpeg\QUE_HACE.txt
+================================================================================
