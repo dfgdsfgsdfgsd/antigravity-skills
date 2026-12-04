@@ -1,0 +1,24 @@
+==============================================================================
+SKILL: /sincronizar-encuadre (Alias: /paneo-exacto)
+==============================================================================
+
+¿QUÉ HACE?
+Alinea al milisegundo y al píxel el paneo manual (16:9 a 9:16) entre:
+1. La transmisión en directo (compensando la latencia real de Hls.js).
+2. El corte exacto del buffer MP4 (ffprobe + bordes de segmentos .ts).
+3. El reproductor dual en interfaz DOM (proporción 16:9 bloqueada, norm_x
+   invariante y persistencia inmediata de ediciones manuales sobre el clip).
+4. La expresión matemática continua de FFmpeg simplificada por RDP.
+
+¿CUÁNDO USARLA?
+- Cuando el recorte móvil 9:16 no coincida en tiempo ni en posición con el clip
+  guardado en el buffer o con el video final exportado.
+- Cuando un stream HLS cambie de resolución (720p/1080p) o tenga latencia.
+
+STACK COMPATIBLE:
+Node.js, Electron, HTML5/CSS/JS (Hls.js), Python, FFmpeg / FFprobe.
+
+ARCHIVOS CLAVE:
+- SKILL.md: Arquitectura completa en 5 capas y protocolo anti-regresión.
+- QUE_HACE.txt: Esta ficha descriptiva rápida.
+==============================================================================

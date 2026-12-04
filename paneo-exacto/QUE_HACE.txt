@@ -1,0 +1,12 @@
+==============================================================================
+SKILL: /paneo-exacto (Alias de /sincronizar-encuadre)
+==============================================================================
+
+¿QUÉ HACE?
+Alias directo de /sincronizar-encuadre. Garantiza paridad exacta entre el
+paneo en directo (compensando latencia HLS), el visor 9:16 del buffer y el
+renderizado final con FFmpeg mediante coordenadas norm_x y simplificación RDP.
+
+STACK COMPATIBLE:
+Node.js, Electron, HTML5/CSS/JS (Hls.js), Python, FFmpeg / FFprobe.
+==============================================================================
