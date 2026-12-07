@@ -11,12 +11,14 @@ al usuario instalar dependencias externas.
 PROBLEMAS QUE RESUELVE:
 1. Escritura en __dirname falla dentro de app.asar / Program Files.
 2. python.exe no puede leer scripts .py empaquetados dentro de app.asar.
-3. PCs limpias no tienen ffmpeg, ffprobe ni Python + librerías de IA/video.
+3. PCs limpias no tienen ffmpeg, ffprobe, Python ni Visual C++ Redistributable (msvcp140.dll).
+4. FFmpeg GnuTLS falla por certificados faltantes en Windows Sandbox / PCs sin actualizar.
 
 SOLUCIÓN APLICADA:
-1. userData / Videos para escritura + process.resourcesPath para scripts/bins.
-2. preparar_runtime_portable.ps1 (FFmpeg Essentials + Python 3.12 Embeddable).
-3. extraResources, icono multi-resolución .ico y verifyRuntimeEnvironment().
+1. userData / Videos para escritura + process.resourcesPath para scripts/bins/modelos.
+2. preparar_runtime_portable.ps1 (FFmpeg Essentials + Python 3.12 Embeddable + DLLs VC++ + modelo offline).
+3. Proxy HTTP->HTTPS local para HLS (evita fallo TLS de GnuTLS en segmentos) + verifyRuntimeEnvironment().
+4. Guía de pruebas reales en Windows Sandbox y prevención de timeout en makensis.exe.
 
 COMANDOS DE DISPARO:
 - /empaquetar-electron-python-ffmpeg
