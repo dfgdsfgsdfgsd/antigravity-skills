@@ -53,7 +53,7 @@ def format_inline(paragraph, text):
 def render_mermaid_to_png(mermaid_code):
     try:
         clean_code = mermaid_code.strip()
-        encoded = base64.b64encode(clean_code.encode('utf-8')).decode('ascii')
+        encoded = base64.urlsafe_b64encode(clean_code.encode('utf-8')).decode('ascii')
         url = f"https://mermaid.ink/img/{encoded}"
         req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'})
         with urllib.request.urlopen(req, timeout=12) as resp:
