@@ -61,6 +61,7 @@ const ENV_FILE_PATH = path.join(WRITABLE_BASE_DIR, '.env');
    - **DLLs Visual C++ Runtime (anti-fallo Whisper/Torch/ONNX en PCs limpias):** Python Embeddable y librerías nativas (`ctranslate2`, `onnxruntime`, `faster-whisper`) fallan silenciosamente en Windows sin Visual C++ Redistributable si faltan `msvcp140.dll`, `msvcp140_1.dll` y `concrt140.dll`. Copiarlas a `resources/python/` (y junto a `ctranslate2`/`onnxruntime/capi` si corresponde) y registrar `os.add_dll_directory(...)` al iniciar los scripts `.py`.
    - **Modelos IA Offline (`resources/models/`):** si usás Whisper (`faster-whisper`), descargar e incluir el modelo base (`whisper-tiny` ~78 MB) en `resources/models/` y forzar `HF_HUB_OFFLINE=1` / `local_files_only=True` en primera carga para no depender de descarga en HuggingFace en PCs nuevas o bloqueadas.
 3. Ignorar `resources/bin/`, `resources/python/` y `resources/models/` en `.gitignore` para no romper el límite de 100 MB de GitHub, y encadenar el script dentro de `compilar_instalador.bat` antes de `npm run build:win`.
+4. **Conservar builds previos en `compilar_instalador.bat`:** antes de `npm run build:win`, eliminar únicamente `dist\win-unpacked`, `dist\*.nsis.7z` y `dist\*__uninstaller.exe` (evitar `rmdir /s /q "dist"` para no borrar los `.exe` y `.blockmap` de versiones anteriores).
 
 ---
 
@@ -86,4 +87,4 @@ Al iniciar la ventana (`app.whenReady()`), ejecutar una validación rápida no b
    - Habilitar virtualización en BIOS (`SVM Mode` en AMD / `VT-x` en Intel) para poder activar *Espacio aislado de Windows*.
    - Si el adaptador virtual del Sandbox conecta sin DNS, asignar DNS rápidos antes de probar: `powershell -Command "Get-NetAdapter | Set-DnsClientServerAddress -ServerAddresses ('8.8.8.8','1.1.1.1')"`.
    - **Cerrar Windows Sandbox antes de compilar con `electron-builder`:** Sandbox reserva varios GB de RAM; compilar con poca RAM libre (`< 3 GB`) dispara el timeout fijo de 4 minutos de `makensis.exe` en `electron-builder`. Si ya se generó `dist\win-unpacked`, se puede relanzar solo el instalador con `npx electron-builder --win --prepackaged dist\win-unpacked`.
-3. **Validación de `compilar_instalador.bat`:** confirmar codificación UTF-8 sin BOM y saltos de línea CRLF (`\r\n`).
+3. **Validación de `compilar_instalador.bat`:** confirmar codificación UTF-8 sin BOM, saltos de línea CRLF (`\r\n`) y limpieza selectiva de `dist\` (solo `win-unpacked` y temporales `.nsis.7z` / `__uninstaller.exe`, conservando versiones `.exe` previas).
