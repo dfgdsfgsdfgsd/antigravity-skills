@@ -437,6 +437,7 @@
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button class="btn btn-outline" onclick="verifyAuditChain()">🔍 Verificar integridad</button>
         <button class="btn btn-outline" onclick="exportAuditCsv()">📥 Exportar CSV</button>
+        <button class="btn btn-outline" onclick="downloadFullBackup()" title="Descarga un .zip con tus claves Ed25519 (admin/keys), clientes.csv y auditoría. Guárdalo en un lugar privado fuera de esta PC.">💾 Respaldo (.zip)</button>
         <button id="btnWeeklySeal" class="btn" style="background:#0ea5e9;" onclick="generateWeeklySeal()">🔏 Sello semanal</button>
       </div>
     </div>
@@ -1157,6 +1158,15 @@
       return;
     }
     window.open('/api/audit/export.csv', '_blank');
+  }
+
+  function downloadFullBackup() {
+    if (!window.location.protocol.startsWith('http')) {
+      showBanner('Ejecuta iniciar_admin.bat para descargar el respaldo completo (.zip).', 'error');
+      return;
+    }
+    window.open('/api/backup.zip', '_blank');
+    showBanner('💾 Descargando respaldo (.zip) con claves Ed25519, clientes.csv y auditoría. Guárdalo en un lugar privado (pendrive o Drive privado).', 'info');
   }
 
   async function generateWeeklySeal() {

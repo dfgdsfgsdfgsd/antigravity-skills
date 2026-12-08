@@ -307,6 +307,52 @@ function createAdminServer(options = {}) {
       }
     }
 
+    if (req.method === 'GET' && reqUrl === '/api/backup.zip') {
+      const os = require('os');
+      const { execFileSync } = require('child_process');
+      let tmpDir = '';
+      try {
+        const today = new Date().toISOString().slice(0, 10);
+        tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'twrs_backup_'));
+        const stageDir = path.join(tmpDir, 'respaldo_admin');
+        fs.mkdirSync(stageDir, { recursive: true });
+
+        const keysSrc = path.join(__dirname, 'keys');
+        if (fs.existsSync(keysSrc)) {
+          fs.cpSync(keysSrc, path.join(stageDir, 'keys'), { recursive: true });
+        }
+        if (fs.existsSync(dataDir)) {
+          fs.cpSync(dataDir, path.join(stageDir, 'data'), { recursive: true });
+        }
+
+        const zipPath = path.join(tmpDir, `respaldo-admin-${today}.zip`);
+        if (process.platform === 'win32') {
+          execFileSync('powershell', [
+            '-NoProfile', '-ExecutionPolicy', 'Bypass', '-Command',
+            `Compress-Archive -Path '${stageDir.replace(/'/g, "''")}\\*' -DestinationPath '${zipPath.replace(/'/g, "''")}' -Force`
+          ], { windowsHide: true });
+        } else {
+          execFileSync('zip', ['-r', zipPath, '.'], { cwd: stageDir });
+        }
+
+        const zipBuf = fs.readFileSync(zipPath);
+        res.writeHead(200, {
+          'Content-Type': 'application/zip',
+          'Content-Disposition': `attachment; filename="respaldo-admin-${today}.zip"`,
+          'Content-Length': zipBuf.length,
+          'Cache-Control': 'no-store'
+        });
+        return res.end(zipBuf);
+      } catch (err) {
+        res.writeHead(500);
+        return res.end('Error generando respaldo: ' + err.message);
+      } finally {
+        if (tmpDir) {
+          try { fs.rmSync(tmpDir, { recursive: true, force: true }); } catch (_) {}
+        }
+      }
+    }
+
     if (req.method === 'POST' && reqUrl === '/api/conciliar') {
       try {
         const body = await readJsonBody(req, 2 * 1024 * 1024);
