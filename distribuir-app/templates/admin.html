@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Panel de Administración - SubiClip Live</title>
+  <title>Panel de Administración - {{APP_NAME}}</title>
   <style>
     :root {
       --bg: #0c0f17;
@@ -203,6 +203,79 @@
     .pill { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 12px; font-weight: 600; }
     .pill-green { background: rgba(16,185,129,0.2); color: #34d399; }
     .pill-red { background: rgba(239,68,68,0.2); color: #f87171; }
+
+    /* Circulito de ayuda (i) interactivo */
+    .info-tip {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 17px;
+      height: 17px;
+      margin-left: 6px;
+      border-radius: 50%;
+      background: rgba(99, 102, 241, 0.16);
+      border: 1px solid rgba(129, 140, 248, 0.55);
+      color: #a5b4fc;
+      font-size: 11px;
+      font-weight: 800;
+      font-style: italic;
+      font-family: Georgia, serif;
+      line-height: 1;
+      cursor: help;
+      vertical-align: middle;
+      user-select: none;
+      transition: background 0.15s, border-color 0.15s, transform 0.15s;
+    }
+    .info-tip:hover,
+    .info-tip:focus,
+    .info-tip.open {
+      background: rgba(99, 102, 241, 0.35);
+      border-color: #818cf8;
+      color: #ffffff;
+      outline: none;
+      transform: scale(1.08);
+    }
+    .info-tip::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: max-content;
+      max-width: min(290px, 82vw);
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: #0b1220;
+      border: 1px solid #4f46e5;
+      color: #e2e8f0;
+      font-family: var(--font-sans, system-ui, sans-serif);
+      font-style: normal;
+      font-weight: 500;
+      font-size: 12px;
+      line-height: 1.45;
+      text-align: left;
+      white-space: normal;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.78);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transition: opacity 0.15s ease;
+    }
+    .info-tip:hover::after,
+    .info-tip:focus::after,
+    .info-tip.open::after {
+      opacity: 1;
+    }
+    .info-tip.tip-left::after {
+      left: 0;
+      transform: none;
+    }
+    .info-tip.tip-right::after {
+      left: auto;
+      right: 0;
+      transform: none;
+    }
   </style>
 </head>
 <body>
@@ -210,7 +283,7 @@
 <div class="container">
   <header>
     <div class="logo-area">
-      <div class="logo-badge">SUBICLIP ADMIN</div>
+      <div class="logo-badge">{{APP_BADGE}}</div>
       <div>
         <h1>Centro de Mando del Creador</h1>
         <p class="subtitle">Control remoto de licencias, Kill Switch y observabilidad de flota</p>
@@ -225,24 +298,30 @@
 
   <!-- CONFIGURACIÓN API GITHUB -->
   <div class="card" style="margin-bottom: 20px;">
-    <div class="card-title">🔑 Configuración de Conexión Privada</div>
+    <div class="card-title">🔑 Configuración de Conexión Privada <span class="info-tip tip-left" tabindex="0" data-tip="Conecta este panel con tu GitHub Gist (donde vive control.json) y tu hoja de Google Sheets. Todo se guarda solo localmente en este navegador.">i</span></div>
     <div class="grid grid-2">
       <div class="form-group">
-        <label>GitHub Personal Access Token (PAT con permiso "gist")</label>
+        <label>GitHub Personal Access Token (PAT con permiso "gist") <span class="info-tip tip-left" tabindex="0" data-tip="Token personal de GitHub (Settings -> Developer settings -> Personal access tokens) con permiso 'gist'. Sirve para leer y publicar cambios en control.json.">i</span></label>
         <input type="password" id="githubToken" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx">
+        <div id="tokenMetaInfo" style="margin-top:6px; font-size:12px; color:#94a3b8; line-height:1.4;">
+          Recomendado: token con expiración corta (<strong>30 a 90 días</strong>), preferentemente Fine-grained con único permiso <strong>Gists</strong> (o scope <code>gist</code>).<br>
+          ⚠️ <code>localStorage</code> no es un almacén seguro: úsalo únicamente en equipos personales.
+        </div>
+        <div id="tokenAgeNotice" style="margin-top:6px; font-size:12px; display:none;"></div>
       </div>
       <div class="form-group">
-        <label>Gist ID de control.json</label>
+        <label>Gist ID de control.json <span class="info-tip" tabindex="0" data-tip="Es el código largo al final de la URL de tu Gist (ej: 18ff8947...). Ahí se guardan el Kill Switch, bloqueos y licencias PRO.">i</span></label>
         <input type="text" id="gistId" placeholder="Ej: 8b7d9c1234567890abcdef">
       </div>
     </div>
     <div class="form-group">
-      <label>URL de Hoja de Google Sheets (Telemetría)</label>
+      <label>URL de Hoja de Google Sheets (Telemetría) <span class="info-tip tip-left" tabindex="0" data-tip="Enlace de tu Google Sheet donde el Apps Script registra máquinas activas, versiones y uso diario. Permite abrirlo rápido desde arriba.">i</span></label>
       <input type="text" id="sheetsUrl" placeholder="https://docs.google.com/spreadsheets/d/...">
     </div>
-    <div style="display:flex; gap: 10px;">
+    <div style="display:flex; gap: 10px; flex-wrap: wrap;">
       <button class="btn btn-outline" onclick="saveConfig()">💾 Guardar Configuración Local</button>
       <button class="btn" onclick="fetchGistData()">🔄 Cargar Estado Actual desde GitHub</button>
+      <button class="btn btn-danger" onclick="clearAdminSessionToken()" title="Eliminar token de GitHub del navegador">🚪 Cerrar sesión / Borrar token</button>
     </div>
   </div>
 
@@ -250,7 +329,7 @@
   <div class="grid grid-2">
     <!-- COLUMNA 1: KILL SWITCH GLOBAL & PARÁMETROS -->
     <div class="card">
-      <div class="card-title">🚨 Interruptor Maestro (Kill Switch Global)</div>
+      <div class="card-title">🚨 Interruptor Maestro (Kill Switch Global) <span class="info-tip tip-left" tabindex="0" data-tip="Apaga o reactiva la aplicación remotamente para todas las computadoras al publicar cambios en GitHub.">i</span></div>
 
       <div class="switch-container">
         <div class="switch-info">
@@ -264,19 +343,19 @@
       </div>
 
       <div class="form-group" style="margin-top: 18px;">
-        <label>Versión Mínima Requerida</label>
+        <label>Versión Mínima Requerida <span class="info-tip tip-left" tabindex="0" data-tip="Si una PC tiene una versión menor a este número, la app se bloqueará hasta que el usuario actualice a la nueva versión.">i</span></label>
         <input type="text" id="minVersionInput" value="1.0.0" placeholder="Ej: 1.0.0">
       </div>
 
       <div class="form-group">
-        <label>Mensaje de Soporte / Aviso al Bloquear</label>
+        <label>Mensaje de Soporte / Aviso al Bloquear <span class="info-tip tip-left" tabindex="0" data-tip="Texto visible en la pantalla roja de bloqueo (puedes poner tu WhatsApp, correo o motivo de suspensión).">i</span></label>
         <textarea id="lockMessageInput" placeholder="Mensaje visible para el usuario si se bloquea la app"></textarea>
       </div>
     </div>
 
     <!-- COLUMNA 2: LISTA NEGRA (MÁQUINAS BLOQUEADAS) -->
     <div class="card">
-      <div class="card-title">🚫 Bloqueo Selectivo por Machine ID</div>
+      <div class="card-title">🚫 Bloqueo Selectivo por Machine ID <span class="info-tip" tabindex="0" data-tip="Bloquea equipos puntuales (por ejemplo, tras un reembolso o mal uso) sin afectar al resto de los clientes.">i</span></div>
       
       <div class="form-group">
         <label>Agregar Machine ID a Lista Negra</label>
@@ -293,29 +372,48 @@
     </div>
   </div>
 
-  <!-- COLUMNA 3: LICENCIAS PRO (SIN MARCA DE AGUA) -->
+  <!-- COLUMNA 3: LICENCIAS PRO FIRMADAS CON Ed25519 -->
   <div class="card" style="margin-top: 20px;">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
-      <div class="card-title" style="margin-bottom:0;">⭐ Licencias PRO (Sin Marca de Agua Viral)</div>
-      <button id="promoBtn" class="btn btn-outline" style="border-color:#f59e0b; color:#fbbf24;" onclick="toggleOpenHousePromo()">
-        🎉 Activar Modo Puertas Abiertas (PRO Global)
-      </button>
+      <div class="card-title" style="margin-bottom:0;">⭐ Licencias PRO Firmadas (Ed25519) <span class="info-tip tip-left" tabindex="0" data-tip="Genera licencias PRO firmadas con tu clave privada local. Nadie puede falsificar una licencia aunque copie o edite el Gist público.">i</span></div>
+      <span id="signingModeBadge" class="pill pill-red">Verificando firma local...</span>
     </div>
 
-    <div id="promoBanner" style="display:none; background:rgba(245,158,11,0.15); border:1px solid #f59e0b; padding:12px 16px; border-radius:8px; margin-bottom:16px; color:#fde68a; font-size:13px;">
-      ✨ <strong>¡MODO PUERTAS ABIERTAS ACTIVO (*)!</strong> Todas las máquinas del mundo están autorizadas como PRO sin marca de agua.
+    <div id="noSigningBanner" style="display:none; background:rgba(245,158,11,0.12); border:1px solid #f59e0b; padding:10px 14px; border-radius:8px; margin-bottom:14px; color:#fde68a; font-size:13px;">
+      🔒 <strong>Modo solo remoto (sin clave privada):</strong> Desde el celular o fuera de <code>iniciar_admin.bat</code> no se pueden firmar licencias PRO nuevas. Siguen disponibles bloqueo/desbloqueo y el interruptor global.
     </div>
 
     <div class="grid grid-2">
       <div class="form-group">
-        <label>Asignar Licencia PRO a Machine ID</label>
-        <div style="display:flex; gap: 8px;">
-          <input type="text" id="newProMachineIdInput" placeholder="subi_xxxx_yyyy">
-          <button class="btn" style="background:#10b981;" onclick="addProMachine()">⭐ Asignar PRO</button>
+        <label>Asignar Licencia PRO a Machine ID <span class="info-tip tip-left" tabindex="0" data-tip="Pega el código {{SERIAL_PREFIX}}-XXXX-XXXX-XXXX que te pasa el cliente desde 'GRATIS · Ver ID', elige duración, pulsa Asignar PRO y luego Publicar Cambios en GitHub.">i</span></label>
+        <div style="display:flex; gap: 8px; flex-wrap: wrap;">
+          <input type="text" id="newProMachineIdInput" placeholder="{{SERIAL_PREFIX}}-XXXX-XXXX-XXXX" style="flex: 1; min-width: 170px;">
+          <select id="proDurationSelect" onchange="onProDurationChange()" style="width: auto; min-width: 165px;" title="Duración de la licencia PRO">
+            <option value="365" selected>📅 365 días (Anual)</option>
+            <option value="90">📅 90 días (Trimestral)</option>
+            <option value="30">📅 30 días (Mensual)</option>
+            <option value="0">♾️ Sin vencimiento</option>
+            <option value="custom">✏️ Días personalizados...</option>
+          </select>
+          <input type="number" id="customProDaysInput" min="1" max="3650" value="365" style="width: 90px; display: none;" placeholder="Días">
+          <button id="btnAssignPro" class="btn" style="background:#10b981;" onclick="addProMachine()">⭐ Asignar PRO</button>
+        </div>
+        <div style="margin-top:8px; font-size:12px; color:#94a3b8;">
+          La licencia se firma en tu servidor local Node con <code>admin/keys/license_private.pem</code> (duración predeterminada: 365 días).
+        </div>
+
+        <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--card-border);">
+          <label style="color:#cbd5e1;">📋 Inventario Privado Local (solo <code>admin/data/clientes.csv</code> — NO se publica al Gist)</label>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-top:6px;">
+            <input type="text" id="proClientNameInput" placeholder="Cliente / Alias (opcional)">
+            <input type="text" id="proClientContactInput" placeholder="Contacto (opcional)">
+            <input type="text" id="proPaymentRefInput" placeholder="Ref. de pago (ej: MP-1234)">
+            <input type="text" id="proPreviousSerialInput" placeholder="Serial anterior (solo si es cambio de PC)">
+          </div>
         </div>
       </div>
       <div>
-        <label>Máquinas con Licencia PRO Activa (<span id="proCount">0</span>)</label>
+        <label>Máquinas con Licencia PRO Firmada (<span id="proCount">0</span>)</label>
         <div id="proMachineList" class="machine-list">
           <!-- Renderizado dinámico -->
         </div>
@@ -329,6 +427,64 @@
       🚀 PUBLICAR CAMBIOS EN GITHUB GIST (ACTUALIZAR FLOTA EN VIVO)
     </button>
   </div>
+
+  <!-- COLUMNA 4: AUDITORÍA Y CONCILIACIÓN -->
+  <div class="card" style="margin-top: 24px;" id="auditSectionCard">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+      <div class="card-title" style="margin-bottom:0;">🛡️ Auditoría de Licencias (Cadena Hash SHA-256) <span class="info-tip tip-left" tabindex="0" data-tip="Registro local inmutable de cada licencia asignada, renovada o revocada. Cada evento se encadena con SHA-256 para detectar cualquier alteración.">i</span></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-outline" onclick="verifyAuditChain()">🔍 Verificar integridad</button>
+        <button class="btn btn-outline" onclick="exportAuditCsv()">📥 Exportar CSV</button>
+        <button id="btnWeeklySeal" class="btn" style="background:#0ea5e9;" onclick="generateWeeklySeal()">🔏 Sello semanal</button>
+      </div>
+    </div>
+
+    <div id="sealOverdueBanner" style="display:none; background:rgba(245,158,11,0.14); border:1px solid #f59e0b; padding:10px 14px; border-radius:8px; margin-bottom:12px; color:#fde68a; font-size:13px;">
+      ⚠️ Han pasado más de <strong>7 días</strong> sin generar el sello semanal (o aún no has generado el primero). Pulsa <strong>🔏 Sello semanal</strong> y guarda una copia fuera de esta PC.
+    </div>
+
+    <div id="auditVerifyResult" style="display:none; padding:10px 14px; border-radius:8px; margin-bottom:12px; font-size:13px;"></div>
+    <div id="weeklySealBox" style="display:none; background:#090c12; border:1px solid #334155; padding:10px 14px; border-radius:8px; margin-bottom:12px; font-size:12px; font-family:var(--font-mono); color:#93c5fd; word-break:break-all;"></div>
+
+    <div style="display:flex; gap:10px; align-items:center; margin-bottom:10px; flex-wrap:wrap;">
+      <input type="text" id="auditSerialFilter" placeholder="Filtrar últimos 50 eventos por serial (ej: {{SERIAL_PREFIX}}-...) o license_id" oninput="loadAuditEvents()" style="max-width:380px;">
+      <button class="btn btn-outline" onclick="loadAuditEvents()">🔄 Recargar eventos</button>
+    </div>
+
+    <div style="max-height:280px; overflow:auto; border:1px solid var(--card-border); border-radius:8px; background:#090c12;">
+      <table style="width:100%; border-collapse:collapse; font-size:12px;">
+        <thead>
+          <tr style="background:#111827; color:#94a3b8; text-align:left; position:sticky; top:0;">
+            <th style="padding:8px 10px;">Fecha</th>
+            <th style="padding:8px 10px;">Acción</th>
+            <th style="padding:8px 10px;">Serial</th>
+            <th style="padding:8px 10px;">License ID / Detalle</th>
+            <th style="padding:8px 10px;">Actor</th>
+          </tr>
+        </thead>
+        <tbody id="auditEventsBody">
+          <tr><td colspan="5" style="padding:12px; color:#64748b; text-align:center;">Ejecuta iniciar_admin.bat para ver el registro de auditoría local.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CONCILIACIÓN PERIÓDICA -->
+  <div class="card" style="margin-top: 20px;" id="conciliacionCard">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+      <div class="card-title" style="margin-bottom:0;">📊 Conciliación (Gist + Inventario + Resumen Máquinas) <span class="info-tip tip-left" tabindex="0" data-tip="Cruza automáticamente el Gist publicado, tu archivo privado admin/data/clientes.csv y el CSV de Google Sheets para detectar vencimientos o diferencias.">i</span></div>
+      <button id="btnRunConciliacion" class="btn" style="background:#8b5cf6;" onclick="runConciliacionReport()">📊 Ejecutar Conciliación</button>
+    </div>
+    <div class="form-group" style="margin-bottom:10px;">
+      <label>CSV de pestaña "Resumen Máquinas" de Google Sheets (opcional: pega contenido o carga archivo .csv)</label>
+      <div style="display:flex; gap:8px; margin-bottom:6px; align-items:center;">
+        <input type="file" id="telemetryCsvFileInput" accept=".csv,text/csv" onchange="loadTelemetryCsvFile(event)" style="width:auto; padding:6px;">
+      </div>
+      <textarea id="telemetryCsvText" placeholder="Pega aquí el CSV exportado de Resumen Máquinas (opcional)..." style="min-height:60px; font-family:var(--font-mono); font-size:12px;"></textarea>
+    </div>
+    <div id="conciliacionAlertBanner" style="display:none; padding:10px 14px; border-radius:8px; margin-bottom:10px; font-size:13px;"></div>
+    <pre id="conciliacionReportOut" style="display:none; background:#090c12; border:1px solid var(--card-border); padding:12px; border-radius:8px; font-size:12px; color:#cbd5e1; white-space:pre-wrap; max-height:280px; overflow:auto;"></pre>
+  </div>
 </div>
 
 <script>
@@ -336,14 +492,64 @@
     global_active: true,
     min_allowed_version: "1.0.0",
     blocked_machines: [],
-    pro_machines: [],
+    licenses: {},
     message: "Tu acceso ha sido desactivado temporalmente. Contacta al soporte para regularizar tu licencia."
   };
+  let loadedControlSnapshot = {
+    global_active: true,
+    min_allowed_version: "1.0.0"
+  };
+  let canLocalSign = false;
 
-  // Cargar configuración guardada al iniciar
-  window.addEventListener('DOMContentLoaded', () => {
+  // Cargar configuración guardada y estado de firma local al iniciar
+  window.addEventListener('DOMContentLoaded', async () => {
+    await checkLocalSignerStatus();
     loadSavedConfig();
+    if (canLocalSign) {
+      loadAuditEvents();
+    }
   });
+
+  async function checkLocalSignerStatus() {
+    const badge = document.getElementById('signingModeBadge');
+    const banner = document.getElementById('noSigningBanner');
+    const btnAssign = document.getElementById('btnAssignPro');
+    try {
+      if (window.location.protocol.startsWith('http')) {
+        const res = await fetch('/api/status', { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          canLocalSign = Boolean(data && data.canSign);
+        }
+      }
+    } catch (_) {
+      canLocalSign = false;
+    }
+
+    if (canLocalSign) {
+      if (badge) {
+        badge.textContent = '🔐 Firma Ed25519 local ACTIVA';
+        badge.className = 'pill pill-green';
+      }
+      if (banner) banner.style.display = 'none';
+      if (btnAssign) {
+        btnAssign.disabled = false;
+        btnAssign.style.opacity = '1';
+        btnAssign.style.cursor = 'pointer';
+      }
+    } else {
+      if (badge) {
+        badge.textContent = '🔒 Solo remoto (sin clave privada)';
+        badge.className = 'pill pill-red';
+      }
+      if (banner) banner.style.display = 'block';
+      if (btnAssign) {
+        btnAssign.disabled = true;
+        btnAssign.style.opacity = '0.45';
+        btnAssign.style.cursor = 'not-allowed';
+      }
+    }
+  }
 
   function showBanner(text, type = 'info') {
     const banner = document.getElementById('statusBanner');
@@ -362,28 +568,84 @@
     return match ? match[1] : str;
   }
 
+  function renderTokenAgeNotice() {
+    const noticeEl = document.getElementById('tokenAgeNotice');
+    if (!noticeEl) return;
+    const token = localStorage.getItem('subiclip_admin_token') || '';
+    const createdRaw = localStorage.getItem('subiclip_admin_token_created_at') || '';
+    if (!token || !createdRaw) {
+      noticeEl.style.display = 'none';
+      return;
+    }
+    const createdMs = Number(createdRaw);
+    if (!Number.isFinite(createdMs) || createdMs <= 0) {
+      noticeEl.style.display = 'none';
+      return;
+    }
+    const d = new Date(createdMs);
+    const dateStr = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+    const daysOld = Math.max(0, Math.floor((Date.now() - createdMs) / (24 * 3600 * 1000)));
+    noticeEl.style.display = 'block';
+    if (daysOld > 60) {
+      noticeEl.style.color = '#fbbf24';
+      noticeEl.innerHTML = `⚠️ Token guardado el <strong>${dateStr}</strong> (hace <strong>${daysOld} días</strong>). Se recomienda rotar tokens con más de 60 días.`;
+    } else {
+      noticeEl.style.color = '#34d399';
+      noticeEl.innerHTML = `🕒 Token guardado el <strong>${dateStr}</strong> (hace ${daysOld} días).`;
+    }
+  }
+
   function saveConfig() {
     const token = document.getElementById('githubToken').value.trim();
+    const prevToken = localStorage.getItem('subiclip_admin_token') || '';
     const rawGistId = document.getElementById('gistId').value.trim();
     const gistId = extractGistId(rawGistId);
     document.getElementById('gistId').value = gistId;
     const sheetsUrl = document.getElementById('sheetsUrl').value.trim();
 
-    localStorage.setItem('subiclip_admin_token', token);
+    if (token) {
+      localStorage.setItem('subiclip_admin_token', token);
+      if (token !== prevToken || !localStorage.getItem('subiclip_admin_token_created_at')) {
+        localStorage.setItem('subiclip_admin_token_created_at', String(Date.now()));
+      }
+    } else {
+      localStorage.removeItem('subiclip_admin_token');
+      localStorage.removeItem('subiclip_admin_token_created_at');
+    }
     localStorage.setItem('subiclip_admin_gist', gistId);
     localStorage.setItem('subiclip_admin_sheets', sheetsUrl);
+    renderTokenAgeNotice();
 
-    showBanner('✅ Configuración guardada en tu navegador de forma segura.', 'success');
+    showBanner('✅ Configuración guardada en tu navegador.', 'success');
+  }
+
+  function clearAdminSessionToken() {
+    localStorage.removeItem('subiclip_admin_token');
+    localStorage.removeItem('subiclip_admin_token_created_at');
+    document.getElementById('githubToken').value = '';
+    renderTokenAgeNotice();
+    showBanner('🚪 Sesión cerrada: token de GitHub eliminado de localStorage.', 'info');
   }
 
   function loadSavedConfig() {
     const token = localStorage.getItem('subiclip_admin_token') || '';
     const gistId = localStorage.getItem('subiclip_admin_gist') || '18ff89471910c6dabd3f93d90c6d1120';
-    const sheetsUrl = localStorage.getItem('subiclip_admin_sheets') || 'https://docs.google.com/spreadsheets/d/11A_iMTGFSrnQV5tG8UF9VJKGWLLT6WhkWz4uUBrYTdc/edit';
+    const defaultSheetsUrl = 'https://docs.google.com/spreadsheets/d/11A_iMTGFScnQV5tG8UF9VJKGWLLT6WhkWz4uUBryTDc/edit?gid=0#gid=0';
+    let sheetsUrl = localStorage.getItem('subiclip_admin_sheets') || '';
+    if (!sheetsUrl || sheetsUrl.includes('11A_iMTGFSrnQV5tG8UF9VJKGWLLT6WhkWz4uUBrYTdc')) {
+      sheetsUrl = defaultSheetsUrl;
+      localStorage.setItem('subiclip_admin_sheets', sheetsUrl);
+    }
 
-    if (token) document.getElementById('githubToken').value = token;
+    if (token) {
+      document.getElementById('githubToken').value = token;
+      if (!localStorage.getItem('subiclip_admin_token_created_at')) {
+        localStorage.setItem('subiclip_admin_token_created_at', String(Date.now()));
+      }
+    }
     if (gistId) document.getElementById('gistId').value = extractGistId(gistId);
     if (sheetsUrl) document.getElementById('sheetsUrl').value = sheetsUrl;
+    renderTokenAgeNotice();
 
     if (gistId) {
       fetchGistData();
@@ -436,9 +698,29 @@
     });
   }
 
-  function addBlockedMachine() {
+  function getActorName() {
+    return canLocalSign ? 'admin-pc' : 'admin-celular';
+  }
+
+  async function postAuditEvent(eventObj) {
+    if (!canLocalSign && !window.location.protocol.startsWith('http')) return null;
+    try {
+      const res = await fetch('/api/audit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...eventObj, actor: eventObj.actor || getActorName() })
+      });
+      if (res.ok) {
+        loadAuditEvents();
+        return await res.json();
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  async function addBlockedMachine() {
     const input = document.getElementById('newMachineIdInput');
-    const mid = input.value.trim();
+    const mid = input.value.trim().toUpperCase();
     if (!mid) return;
 
     if (state.blocked_machines.includes(mid)) {
@@ -446,96 +728,194 @@
       return;
     }
 
+    const motivo = prompt(`Motivo del bloqueo para ${mid} (opcional):`, 'bloqueo_manual') || 'bloqueo_manual';
     state.blocked_machines.push(mid);
     input.value = '';
     renderBlockedMachines();
-    showBanner(`Máquina ${mid} agregada a la lista negra pendiente de publicación.`, 'info');
+    await postAuditEvent({ accion: 'SERIAL_BLOQUEADO', serial: mid, motivo });
+    showBanner(`Máquina ${mid} agregada a la lista negra y registrada en auditoría.`, 'info');
   }
 
-  function removeBlockedMachine(mid) {
+  async function removeBlockedMachine(mid) {
+    const motivo = prompt(`Motivo de desbloqueo para ${mid} (opcional):`, 'desbloqueo_manual') || 'desbloqueo_manual';
     state.blocked_machines = state.blocked_machines.filter(m => m !== mid);
     renderBlockedMachines();
-    showBanner(`Máquina ${mid} eliminada de la lista negra pendiente de publicación.`, 'info');
+    await postAuditEvent({ accion: 'SERIAL_DESBLOQUEADO', serial: mid, motivo });
+    showBanner(`Máquina ${mid} desbloqueada y registrada en auditoría.`, 'info');
   }
 
-  function toggleOpenHousePromo() {
-    if (!state.pro_machines) state.pro_machines = [];
-    const isOpen = state.pro_machines.includes('*');
-    if (isOpen) {
-      state.pro_machines = state.pro_machines.filter(m => m !== '*');
-      showBanner('Modo Puertas Abiertas desactivado. Pendiente de publicar.', 'info');
-    } else {
-      state.pro_machines.unshift('*');
-      showBanner('🎉 ¡Modo Puertas Abiertas activado! Todas las máquinas serán PRO.', 'success');
+  function getProEntryId(entry) {
+    return (entry && typeof entry === 'object' && entry.id) ? String(entry.id) : String(entry || '');
+  }
+
+  function getProEntryExp(entry) {
+    return (entry && typeof entry === 'object' && entry.exp) ? String(entry.exp) : '';
+  }
+
+  function isProExpired(expStr) {
+    if (!expStr) return false;
+    const ms = /^\d{4}-\d{2}-\d{2}$/.test(expStr) ? Date.parse(`${expStr}T23:59:59`) : Date.parse(expStr);
+    return !Number.isNaN(ms) && Date.now() > ms;
+  }
+
+  function computeExpirationDate(days) {
+    const d = Number(days);
+    if (!d || d <= 0) return null;
+    const dt = new Date(Date.now() + d * 24 * 60 * 60 * 1000);
+    const y = dt.getFullYear();
+    const m = String(dt.getMonth() + 1).padStart(2, '0');
+    const day = String(dt.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function onProDurationChange() {
+    const sel = document.getElementById('proDurationSelect');
+    const customInput = document.getElementById('customProDaysInput');
+    if (sel && customInput) {
+      customInput.style.display = sel.value === 'custom' ? 'inline-block' : 'none';
     }
-    renderProMachines();
+  }
+
+  function decodeTokenPayload(token) {
+    try {
+      const parts = String(token || '').split('.');
+      if (parts.length !== 2) return null;
+      let b64 = parts[0].replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      const jsonStr = new TextDecoder().decode(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
+      return JSON.parse(jsonStr);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function formatDateFromMs(ms) {
+    if (!ms || !Number.isFinite(ms)) return '';
+    const d = new Date(ms);
+    if (isNaN(d.getTime())) return '';
+    return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
   }
 
   function renderProMachines() {
     const list = document.getElementById('proMachineList');
     list.innerHTML = '';
-    document.getElementById('proCount').textContent = (state.pro_machines || []).length;
+    const licenses = (state.licenses && typeof state.licenses === 'object' && !Array.isArray(state.licenses)) ? state.licenses : {};
+    const keys = Object.keys(licenses);
+    document.getElementById('proCount').textContent = keys.length;
 
-    const isPromo = (state.pro_machines || []).includes('*');
-    const promoBanner = document.getElementById('promoBanner');
-    const promoBtn = document.getElementById('promoBtn');
-
-    if (isPromo) {
-      if (promoBanner) promoBanner.style.display = 'block';
-      if (promoBtn) {
-        promoBtn.innerHTML = '❌ Desactivar Modo Puertas Abiertas';
-        promoBtn.style.background = '#dc2626';
-        promoBtn.style.color = '#ffffff';
-        promoBtn.style.borderColor = '#dc2626';
-      }
-    } else {
-      if (promoBanner) promoBanner.style.display = 'none';
-      if (promoBtn) {
-        promoBtn.innerHTML = '🎉 Activar Modo Puertas Abiertas (PRO Global)';
-        promoBtn.style.background = 'transparent';
-        promoBtn.style.color = '#fbbf24';
-        promoBtn.style.borderColor = '#f59e0b';
-      }
-    }
-
-    if (!state.pro_machines || state.pro_machines.length === 0) {
-      list.innerHTML = '<div style="color:var(--text-muted); font-size:13px; padding:10px 0;">No hay licencias PRO asignadas. Todos exportan con marca de agua viral.</div>';
+    if (keys.length === 0) {
+      list.innerHTML = '<div style="color:var(--text-muted); font-size:13px; padding:10px 0;">No hay licencias PRO firmadas asignadas. Todos exportan en modo Gratis.</div>';
       return;
     }
 
-    state.pro_machines.forEach(mid => {
+    const now = Date.now();
+    keys.forEach((mid) => {
+      const token = licenses[mid];
+      const payload = decodeTokenPayload(token);
+      const expMs = payload && typeof payload.expira === 'number' && payload.expira > 0 ? payload.expira : null;
+      const expired = expMs !== null && now > expMs;
+      const expStr = expMs ? formatDateFromMs(expMs) : 'Sin vencimiento';
+
       const item = document.createElement('div');
       item.className = 'machine-item';
-      const label = mid === '*' ? '<strong style="color:#fbbf24;">🎉 MODO GLOBAL (*)</strong>' : `<strong style="color:#10b981;">⭐ PRO:</strong> ${mid}`;
+      const expBadge = expMs
+        ? (expired
+          ? ` <span class="pill pill-red">VENCIDA (${expStr})</span>`
+          : ` <span class="pill pill-green">Hasta: ${expStr}</span>`)
+        : ` <span class="pill pill-green">♾️ ${expStr}</span>`;
+
       item.innerHTML = `
-        <span>${label}</span>
-        <button class="machine-del-btn" onclick="removeProMachine('${mid}')" title="Revocar PRO">🗑️ Quitar PRO</button>
+        <span><strong style="color:#10b981;">🔐 PRO:</strong> ${mid}${expBadge}</span>
+        <button class="machine-del-btn" onclick="removeProMachine('${mid}')" ${canLocalSign ? '' : 'disabled style="opacity:0.4;cursor:not-allowed;"'} title="Revocar licencia PRO">🗑️ Quitar PRO</button>
       `;
       list.appendChild(item);
     });
   }
 
-  function addProMachine() {
-    const input = document.getElementById('newProMachineIdInput');
-    const mid = input.value.trim();
-    if (!mid) return;
-
-    if (!state.pro_machines) state.pro_machines = [];
-    if (state.pro_machines.includes(mid)) {
-      alert('Ese Machine ID ya tiene licencia PRO asignada.');
+  async function addProMachine() {
+    if (!canLocalSign) {
+      showBanner('🔒 Firma no disponible desde este dispositivo. Ejecuta iniciar_admin.bat en tu PC para emitir licencias.', 'error');
       return;
     }
+    const input = document.getElementById('newProMachineIdInput');
+    const rawMid = input.value.trim().toUpperCase();
+    if (!rawMid) return;
 
-    state.pro_machines.push(mid);
-    input.value = '';
-    renderProMachines();
-    showBanner(`Máquina ${mid} agregada a lista PRO pendiente de publicación.`, 'success');
+    const sel = document.getElementById('proDurationSelect');
+    const customInput = document.getElementById('customProDaysInput');
+    const dias = sel && sel.value === 'custom'
+      ? Math.max(1, parseInt(customInput ? customInput.value : '365', 10) || 365)
+      : parseInt(sel ? sel.value : '365', 10);
+
+    const cliente = (document.getElementById('proClientNameInput')?.value || '').trim();
+    const contacto = (document.getElementById('proClientContactInput')?.value || '').trim();
+    const ref_pago = (document.getElementById('proPaymentRefInput')?.value || '').trim();
+    const previousSerial = (document.getElementById('proPreviousSerialInput')?.value || '').trim().toUpperCase();
+
+    const existingToken = (state.licenses && state.licenses[rawMid]) || '';
+    const existingPayload = existingToken ? decodeTokenPayload(existingToken) : null;
+    const previousLicenseId = existingPayload && existingPayload.id ? existingPayload.id : '';
+
+    try {
+      showBanner('Firmando licencia Ed25519 en servidor local...', 'info');
+      const res = await fetch('/api/sign-license', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          machineId: rawMid,
+          plan: 'PRO',
+          dias,
+          previousLicenseId,
+          previousSerial,
+          cliente,
+          contacto,
+          ref_pago,
+          actor: getActorName()
+        })
+      });
+      const data = await res.json();
+      if (!res.ok || !data || !data.ok || !data.token) {
+        throw new Error((data && data.error) || `HTTP ${res.status}`);
+      }
+
+      if (!state.licenses || typeof state.licenses !== 'object') state.licenses = {};
+      if (previousSerial && previousSerial !== data.machineId && state.licenses[previousSerial]) {
+        delete state.licenses[previousSerial];
+      }
+      state.licenses[data.machineId] = data.token;
+      input.value = '';
+      if (document.getElementById('proPreviousSerialInput')) document.getElementById('proPreviousSerialInput').value = '';
+      renderProMachines();
+      loadAuditEvents();
+      const expStr = data.payload && data.payload.expira ? `hasta ${formatDateFromMs(data.payload.expira)}` : 'sin vencimiento';
+      showBanner(`✅ Licencia PRO firmada (${data.audit ? data.audit.accion : 'EMITIDA'}) para ${data.machineId} (${expStr}). Pulsa PUBLICAR CAMBIOS.`, 'success');
+    } catch (err) {
+      showBanner(`❌ Error firmando licencia: ${err.message}`, 'error');
+    }
   }
 
-  function removeProMachine(mid) {
-    state.pro_machines = (state.pro_machines || []).filter(m => m !== mid);
+  async function removeProMachine(mid) {
+    if (!canLocalSign) {
+      showBanner('🔒 Revocación de licencias deshabilitada en dispositivos remotos sin registro de auditoría local.', 'error');
+      return;
+    }
+    const existingToken = (state.licenses && state.licenses[mid]) || '';
+    const existingPayload = existingToken ? decodeTokenPayload(existingToken) : null;
+    const licenseId = existingPayload && existingPayload.id ? existingPayload.id : '';
+    const motivo = prompt(`Motivo de revocación para ${mid}:`, 'revocacion_manual');
+    if (motivo === null) return;
+
+    if (state.licenses && Object.prototype.hasOwnProperty.call(state.licenses, mid)) {
+      delete state.licenses[mid];
+    }
     renderProMachines();
-    showBanner(`Licencia PRO revocada para ${mid} pendiente de publicación.`, 'info');
+    await postAuditEvent({
+      accion: 'LICENCIA_REVOCADA',
+      serial: mid,
+      license_id: licenseId,
+      motivo: motivo || 'revocacion_manual'
+    });
+    showBanner(`Licencia PRO revocada para ${mid} y registrada en auditoría. Pulsa PUBLICAR CAMBIOS para aplicarla.`, 'info');
   }
 
   async function fetchGistData() {
@@ -566,8 +946,12 @@
         global_active: content.global_active !== false,
         min_allowed_version: content.min_allowed_version || "1.0.0",
         blocked_machines: Array.isArray(content.blocked_machines) ? content.blocked_machines : [],
-        pro_machines: Array.isArray(content.pro_machines) ? content.pro_machines : [],
+        licenses: (content.licenses && typeof content.licenses === 'object' && !Array.isArray(content.licenses)) ? content.licenses : {},
         message: content.message || ""
+      };
+      loadedControlSnapshot = {
+        global_active: state.global_active,
+        min_allowed_version: state.min_allowed_version
       };
 
       document.getElementById('globalActiveToggle').checked = state.global_active;
@@ -617,7 +1001,7 @@
 
       // 2. Preparar payload con actualización atómica
       const payload = {
-        description: `SubiClip Live License Control - ${new Date().toISOString()}`,
+        description: `{{APP_NAME}} License Control - ${new Date().toISOString()}`,
         files: {
           [targetFilename]: {
             content: JSON.stringify(state, null, 2)
@@ -637,6 +1021,31 @@
       });
 
       if (!patchRes.ok) throw new Error(`Error en PATCH: ${patchRes.statusText}`);
+      const patchData = await patchRes.json();
+      const gistVersion = (patchData && Array.isArray(patchData.history) && patchData.history[0] && patchData.history[0].version) || '';
+
+      if (loadedControlSnapshot.global_active !== state.global_active) {
+        await postAuditEvent({
+          accion: 'GLOBAL_ACTIVE_CAMBIADO',
+          valor_nuevo: state.global_active,
+          motivo: state.global_active ? 'reactivacion_global' : (state.message || 'kill_switch_global')
+        });
+      }
+      if (loadedControlSnapshot.min_allowed_version !== state.min_allowed_version) {
+        await postAuditEvent({
+          accion: 'VERSION_MINIMA_CAMBIADA',
+          valor_anterior: loadedControlSnapshot.min_allowed_version,
+          valor_nuevo: state.min_allowed_version
+        });
+      }
+      loadedControlSnapshot = {
+        global_active: state.global_active,
+        min_allowed_version: state.min_allowed_version
+      };
+      await postAuditEvent({
+        accion: 'PUBLICACION',
+        gist_version: gistVersion
+      });
 
       showBanner('🎉 ¡CAMBIOS PUBLICADOS CON ÉXITO! La flota recibirá la actualización en su próximo chequeo.', 'success');
       alert('¡Publicación exitosa! El archivo de control en GitHub Gist ha sido actualizado.');
@@ -646,6 +1055,159 @@
       alert(`Error al publicar en GitHub: ${err.message}`);
     }
   }
+
+  async function loadAuditEvents() {
+    const tbody = document.getElementById('auditEventsBody');
+    const sealBanner = document.getElementById('sealOverdueBanner');
+    if (!tbody) return;
+    if (!window.location.protocol.startsWith('http')) return;
+    try {
+      const serialFilter = (document.getElementById('auditSerialFilter')?.value || '').trim();
+      const res = await fetch(`/api/audit?limit=50&serial=${encodeURIComponent(serialFilter)}`, { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (sealBanner && data.sealStatus) {
+        sealBanner.style.display = data.sealStatus.requiereSello ? 'block' : 'none';
+      }
+      const events = data.events || [];
+      if (events.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="padding:12px; color:#64748b; text-align:center;">No hay eventos registrados aún (o ningún evento coincide con el filtro).</td></tr>';
+        return;
+      }
+      tbody.innerHTML = events.map((e) => {
+        const dt = e.ts ? new Date(e.ts).toLocaleString() : '-';
+        const serialTxt = e.serial || (e.serial_nuevo ? `${e.serial_anterior || ''} → ${e.serial_nuevo}` : '-');
+        const infoParts = [];
+        if (e.license_id) infoParts.push(`id:${e.license_id.slice(0, 8)}…`);
+        if (e.gist_version) infoParts.push(`gist:${e.gist_version.slice(0, 8)}…`);
+        if (e.valor_nuevo !== undefined) infoParts.push(`val:${e.valor_nuevo}`);
+        if (e.motivo) infoParts.push(`motivo:${e.motivo}`);
+        return `<tr style="border-top:1px solid #1e293b;">
+          <td style="padding:7px 10px; color:#94a3b8; white-space:nowrap;">${dt}</td>
+          <td style="padding:7px 10px; font-weight:600; color:#e2e8f0;">${e.accion}</td>
+          <td style="padding:7px 10px; font-family:var(--font-mono); color:#38bdf8;">${serialTxt}</td>
+          <td style="padding:7px 10px; color:#cbd5e1;">${infoParts.join(' | ') || '-'}</td>
+          <td style="padding:7px 10px; color:#94a3b8;">${e.actor || '-'}</td>
+        </tr>`;
+      }).join('');
+    } catch (_) {}
+  }
+
+  async function verifyAuditChain() {
+    const out = document.getElementById('auditVerifyResult');
+    if (!out) return;
+    try {
+      const res = await fetch('/api/audit/verify', { cache: 'no-store' });
+      const data = await res.json();
+      const r = data && data.result;
+      out.style.display = 'block';
+      if (r && r.ok) {
+        out.style.background = 'rgba(16,185,129,0.15)';
+        out.style.border = '1px solid #10b981';
+        out.style.color = '#34d399';
+        out.textContent = `✅ Cadena de integridad válida (${r.total} líneas verificadas sin alteraciones).`;
+      } else {
+        out.style.background = 'rgba(239,68,68,0.15)';
+        out.style.border = '1px solid #ef4444';
+        out.style.color = '#f87171';
+        out.textContent = `⛔ ¡Integridad rota en la línea ${r ? r.linea : '?'}! Alguna línea de audit.jsonl fue editada o borrada.`;
+      }
+    } catch (err) {
+      showBanner(`Error verificando cadena: ${err.message}`, 'error');
+    }
+  }
+
+  function exportAuditCsv() {
+    if (!window.location.protocol.startsWith('http')) {
+      showBanner('Ejecuta iniciar_admin.bat para exportar la auditoría.', 'error');
+      return;
+    }
+    window.open('/api/audit/export.csv', '_blank');
+  }
+
+  async function generateWeeklySeal() {
+    const box = document.getElementById('weeklySealBox');
+    try {
+      const res = await fetch('/api/audit/seal', { method: 'POST' });
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error((data && data.error) || 'Error generando sello');
+      if (box) {
+        box.style.display = 'block';
+        box.textContent = `🔏 SELLO SEMANAL GENERADO (guarda este JSON fuera de esta PC, ej. por correo):\n${JSON.stringify(data.sello)}`;
+      }
+      loadAuditEvents();
+      showBanner('🔏 Sello semanal firmado. Cópialo y guárdalo fuera de esta PC.', 'success');
+    } catch (err) {
+      showBanner(`Error generando sello: ${err.message}`, 'error');
+    }
+  }
+
+  function loadTelemetryCsvFile(evt) {
+    const file = evt.target && evt.target.files && evt.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const ta = document.getElementById('telemetryCsvText');
+      if (ta) ta.value = String(reader.result || '');
+    };
+    reader.readAsText(file, 'utf-8');
+  }
+
+  async function runConciliacionReport() {
+    const banner = document.getElementById('conciliacionAlertBanner');
+    const outPre = document.getElementById('conciliacionReportOut');
+    const telemetryCsv = (document.getElementById('telemetryCsvText')?.value || '').trim();
+    try {
+      const res = await fetch('/api/conciliar', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          controlLicenses: state.licenses || {},
+          telemetryCsv
+        })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error((data && data.error) || 'Error conciliando');
+      const rep = data.report;
+      if (banner) {
+        banner.style.display = 'block';
+        if (rep.totalAlertas > 0) {
+          banner.style.background = 'rgba(245,158,11,0.14)';
+          banner.style.border = '1px solid #f59e0b';
+          banner.style.color = '#fde68a';
+          banner.textContent = `⚠️ Conciliación con ${rep.totalAlertas} alerta(s). Guardado en: ${rep.reportPath}`;
+        } else {
+          banner.style.background = 'rgba(16,185,129,0.15)';
+          banner.style.border = '1px solid #10b981';
+          banner.style.color = '#34d399';
+          banner.textContent = `✅ Conciliación limpia (0 alertas). Guardado en: ${rep.reportPath}`;
+        }
+      }
+      if (outPre) {
+        outPre.style.display = 'block';
+        outPre.textContent = rep.markdown;
+      }
+    } catch (err) {
+      showBanner(`Error en conciliación: ${err.message}`, 'error');
+    }
+  }
+
+  // Soporte clic/táctil y ajuste de bordes para los circulitos de ayuda (i)
+  document.addEventListener('click', (e) => {
+    const tip = e.target.closest('.info-tip');
+    document.querySelectorAll('.info-tip.open').forEach((el) => {
+      if (el !== tip) el.classList.remove('open');
+    });
+    if (tip) {
+      e.preventDefault();
+      e.stopPropagation();
+      const rect = tip.getBoundingClientRect();
+      tip.classList.remove('tip-left', 'tip-right');
+      if (rect.left < 160) tip.classList.add('tip-left');
+      else if (window.innerWidth - rect.right < 160) tip.classList.add('tip-right');
+      tip.classList.toggle('open');
+    }
+  });
 </script>
 
 </body>
