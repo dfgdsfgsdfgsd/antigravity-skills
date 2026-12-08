@@ -1,0 +1,8 @@
+======================================================================
+  SKILL: /estilos-reels (Alias de /estilos-subtitulos-reels)
+======================================================================
+
+¿QUÉ HACE?
+Alias directo de /estilos-subtitulos-reels para implementar 8 estilos de
+Títulos y 8 estilos de Subtítulos 9:16 con vista previa DOM y render ASS/PIL.
+======================================================================

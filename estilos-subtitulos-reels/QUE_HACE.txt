@@ -1,0 +1,20 @@
+======================================================================
+  SKILL: /estilos-subtitulos-reels (Alias: /estilos-reels)
+======================================================================
+
+¿QUÉ HACE?
+Implementa 8 estilos de Títulos (Hook) y 8 estilos de Subtítulos
+(palabra por palabra con zoom pop, 1-2 palabras, 3 palabras con
+resalte o karaoke \kf, y frases de hasta 5 palabras) con vista previa
+en vivo 9:16 (DOM) y renderizado fiel 1080x1920 (Pillow + ASS/FFmpeg).
+
+STACK COMPATIBLE:
+- Electron / Node.js + Frontend HTML/CSS/JS
+- Python 3.9+ (Pillow) + FFmpeg (libass)
+
+BLINDAJES INCLUIDOS:
+- Prevención de desbordamiento flex sobre selectores (<select>).
+- Carga automática de transcripciones guardadas aunque Sub=Off.
+- Ocultación de estilos de subtítulos si el clip aún no tiene texto.
+- Nombres descriptivos libres de marcas registradas en UI comercial.
+======================================================================
