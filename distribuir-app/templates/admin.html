@@ -798,6 +798,27 @@
     return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
   }
 
+  let clientNamesBySerial = {};
+
+  function escHtml(str) {
+    return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  async function refreshClientNamesMap() {
+    if (!window.location.protocol.startsWith('http')) return;
+    try {
+      const res = await fetch('/api/clients', { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      const map = {};
+      (data.clients || []).forEach((c) => {
+        const s = String(c.serial || '').trim().toUpperCase();
+        if (s) map[s] = { cliente: String(c.cliente || '').trim(), contacto: String(c.contacto || '').trim(), ref_pago: String(c.ref_pago || '').trim() };
+      });
+      clientNamesBySerial = map;
+    } catch (_) {}
+  }
+
   function renderProMachines() {
     const list = document.getElementById('proMachineList');
     list.innerHTML = '';
@@ -826,8 +847,13 @@
           : ` <span class="pill pill-green">Hasta: ${expStr}</span>`)
         : ` <span class="pill pill-green">♾️ ${expStr}</span>`;
 
+      const cliInfo = clientNamesBySerial[String(mid).toUpperCase()];
+      const cliBadge = cliInfo && cliInfo.cliente
+        ? ` <span class="pill" style="background:rgba(99,102,241,0.18); color:#c7d2fe;">👤 ${escHtml(cliInfo.cliente)}</span>`
+        : '';
+
       item.innerHTML = `
-        <span><strong style="color:#10b981;">🔐 PRO:</strong> ${mid}${expBadge}</span>
+        <span><strong style="color:#10b981;">🔐 PRO:</strong> ${mid}${cliBadge}${expBadge}</span>
         <button class="machine-del-btn" onclick="removeProMachine('${mid}')" ${canLocalSign ? '' : 'disabled style="opacity:0.4;cursor:not-allowed;"'} title="Revocar licencia PRO">🗑️ Quitar PRO</button>
       `;
       list.appendChild(item);
@@ -887,6 +913,7 @@
       state.licenses[data.machineId] = data.token;
       input.value = '';
       if (document.getElementById('proPreviousSerialInput')) document.getElementById('proPreviousSerialInput').value = '';
+      await refreshClientNamesMap();
       renderProMachines();
       loadAuditEvents();
       const expStr = data.payload && data.payload.expira ? `hasta ${formatDateFromMs(data.payload.expira)}` : 'sin vencimiento';
@@ -962,6 +989,7 @@
 
       updateSwitchVisuals();
       renderBlockedMachines();
+      await refreshClientNamesMap();
       renderProMachines();
       showBanner('✅ Datos cargados exitosamente desde GitHub Gist.', 'success');
     } catch (err) {
@@ -1064,6 +1092,7 @@
     if (!tbody) return;
     if (!window.location.protocol.startsWith('http')) return;
     try {
+      await refreshClientNamesMap();
       const serialFilter = (document.getElementById('auditSerialFilter')?.value || '').trim();
       const res = await fetch(`/api/audit?limit=50&serial=${encodeURIComponent(serialFilter)}`, { cache: 'no-store' });
       if (!res.ok) return;
@@ -1079,6 +1108,9 @@
       tbody.innerHTML = events.map((e) => {
         const dt = e.ts ? new Date(e.ts).toLocaleString() : '-';
         const serialTxt = e.serial || (e.serial_nuevo ? `${e.serial_anterior || ''} → ${e.serial_nuevo}` : '-');
+        const lookupSerial = String(e.serial || e.serial_nuevo || '').trim().toUpperCase();
+        const cli = lookupSerial ? clientNamesBySerial[lookupSerial] : null;
+        const cliTag = cli && cli.cliente ? `<div style="font-size:11px; color:#c7d2fe; font-family:var(--font-sans,system-ui,sans-serif); margin-top:2px;">👤 ${escHtml(cli.cliente)}</div>` : '';
         const infoParts = [];
         if (e.license_id) infoParts.push(`id:${e.license_id.slice(0, 8)}…`);
         if (e.gist_version) infoParts.push(`gist:${e.gist_version.slice(0, 8)}…`);
@@ -1087,7 +1119,7 @@
         return `<tr style="border-top:1px solid #1e293b;">
           <td style="padding:7px 10px; color:#94a3b8; white-space:nowrap;">${dt}</td>
           <td style="padding:7px 10px; font-weight:600; color:#e2e8f0;">${e.accion}</td>
-          <td style="padding:7px 10px; font-family:var(--font-mono); color:#38bdf8;">${serialTxt}</td>
+          <td style="padding:7px 10px; font-family:var(--font-mono); color:#38bdf8;">${serialTxt}${cliTag}</td>
           <td style="padding:7px 10px; color:#cbd5e1;">${infoParts.join(' | ') || '-'}</td>
           <td style="padding:7px 10px; color:#94a3b8;">${e.actor || '-'}</td>
         </tr>`;
