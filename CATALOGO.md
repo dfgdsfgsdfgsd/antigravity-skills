@@ -1,19 +1,19 @@
 # 📚 Catálogo Maestro de Skills de Antigravity
 
-> **Total de herramientas maestras:** 32 skills consolidadas  
 > **Repositorio de respaldo:** [github.com/dfgdsfgsdfgsd/antigravity-skills](https://github.com/dfgdsfgsdfgsd/antigravity-skills)  
-> **Comando de consulta rápida:** `/catalogo`
+> **Consulta rápida:** `/catalogo` o por tema (`/catalogo electron`, `/catalogo reels`, `/catalogo git`, `/catalogo audio`, `/catalogo pdf`)
 
 ---
 
-## 🗂️ Índice por Familias Funcionales
+## 🗂️ Índice por Categorías
 
-1. [🐙 Control de Versiones & Git](#1--control-de-versiones--git) (10 herramientas)
-2. [🚀 Automatización, Servidores & GUI](#2--automatización-servidores--gui) (5 herramientas)
-3. [🔍 Diagnóstico, Análisis & Estructura](#3--diagnóstico-análisis--estructura) (3 herramientas)
-4. [🎨 Frontend, DOM & Multimedia](#4--frontend-dom--multimedia) (7 herramientas)
-5. [🧹 Mantenimiento, Copias & Disco](#5--mantenimiento-copias--disco) (5 herramientas)
-6. [🧠 Meta-Skills, Aprendizaje & Documentación](#6--meta-skills-aprendizaje--documentación) (4 herramientas)
+1. [🐙 Control de Versiones & Git](#1--control-de-versiones--git)
+2. [⚡ Electron, Empaquetado & Licencias](#2--electron-empaquetado--licencias)
+3. [🎬 Video, Reels 9:16, Streaming & Audio](#3--video-reels-916-streaming--audio)
+4. [🚀 Servidores, Lanzadores & GUI](#4--servidores-lanzadores--gui)
+5. [📄 PDF, OCR & Sincronización en la Nube](#5--pdf-ocr--sincronización-en-la-nube)
+6. [🔍 Diagnóstico, Rendimiento & Disco](#6--diagnóstico-rendimiento--disco)
+7. [🧠 Meta-Skills & Documentación](#7--meta-skills--documentación)
 
 ---
 
@@ -30,92 +30,104 @@
 | **`/deshacer`** | `/rollback`, `/volver`, `/restaurar` | Descarta cambios o restaura el proyecto a cualquier commit o versión limpia previa. |
 | **`/estado`** | `/status` | Radiografía rápida de Git: rama activa, archivos modificados y estado remoto. |
 | **`/git-arbol`** | `/git-tree` | Genera el grafo de commits en `ARBOL_GIT.txt` y activa hooks de auto-actualización. |
-| **`/radar`** | `/actualizar-proyectos`, `/pendientes` | Escanea todos los proyectos en disco `D:`, avisa cambios sin subir y gestiona recordatorios. |
+| **`/radar`** | `/actualizar-proyectos`, `/pendientes` | Escanea todos los proyectos en disco, avisa cambios sin subir y gestiona recordatorios. |
 
 ---
 
-## 2. 🚀 Automatización, Servidores & GUI
+## 2. ⚡ Electron, Empaquetado & Licencias
 
 | Comando Principal | Alias Reconocidos | ¿Qué hace? |
 | :--- | :--- | :--- |
-| **`/lanzador`** | `/run`, `/arrancar`, `/play` | Detecta el stack (Node, Vite, Next, Flask, etc.), crea `iniciar.bat`, instala dependencias y abre el navegador automáticamente. |
-| **`/lanzador-blindado`** | `/bat-blindado`, `/anti-cierre-bat`, `/reparar-bat` | Audita, genera y repara archivos .bat en Windows garantizando saltos de línea CRLF (\r\n), UTF-8 y protección anti-cierre repentino. |
-| **`/tutor-lanzador`** | `/aprender-lanzador`, `/tutor-run` | Genera `iniciar_tutor.bat` didáctico para aprender comandos reales (pip, npm, start, puertos) con tips paso a paso y opciones [S/N]. |
-| **`/verificar-lanzador`** | `/chequear-lanzador`, `/audit-lanzador` | Audita si el proyecto tiene lanzador (.bat/.sh), si abre el navegador automáticamente de forma no-bloqueante, y repara o genera scripts de inicio. |
-| **`/gui-dual`** | `/interfaz-dual` | Transforma scripts de Python en suites visuales modernas (Web Flask + Ventana nativa PyWebView con HTML/Tailwind y carpeta `out/`). |
-| **`/auto-reload-electron`** | `/electron-reload`, `/hot-reload-electron`, `/reiniciar-electron` | Hot reload instantáneo de interfaz (~200ms) y auto-reinicio de proceso en Electron sin dependencias externas pesadas ni bloqueos de puerto. |
+| **`/auto-reload-electron`** | `/electron-reload`, `/hot-reload-electron` | Hot reload instantáneo de interfaz y auto-reinicio de proceso en Electron sin librerías pesadas. |
+| **`/blindar-electron`** | `/electron-blindado`, `/anti-eaddrinuse` | Blindaje contra colisiones de puerto (`EADDRINUSE`), procesos zombis FFmpeg/Python y `SingleInstanceLock`. |
+| **`/menu-contextual-electron`** | `/clic-derecho-electron` | Menú contextual nativo de Windows (clic derecho Pegar, Copiar, Cortar, Deshacer, Seleccionar todo). |
+| **`/estado-vivo-electron`** | `/recuperar-stream` | Recuperación de streams HLS tras recargas, purga segura de `<video>`, scrubber 60 FPS y `userData`. |
+| **`/empaquetar-electron-python-ffmpeg`** | `/runtime-portable-electron` | Empaqueta Python 3.12 + FFmpeg portables fuera de `app.asar` para instaladores `.exe` sin dependencias. |
+| **`/distribuir-app`** | `/distribucion`, `/monetizar` | Suite modular de distribución: Telemetría a Google Sheets ($0), Freemium, Kill Switch y Licencias PRO. |
+| **`/ota-telemetria-electron`** | `/actualizaciones-ota`, `/fleet-telemetry` | Telemetría de flota con Machine ID anónimo y auto-actualizaciones OTA con `electron-updater`. |
+| **`/ota-dual-repo`** | `/ota-repo-privado` | Actualizaciones OTA ($0) separando código fuente privado y repositorio público de Releases. |
+| **`/kill-switch-electron`** | `/desactivar-remoto`, `/licencia-remota` | Desactivación remota, versión mínima y bloqueo selectivo por Machine ID vía GitHub Gist. |
+| **`/licencias-serial-sha256`** | `/blindar-licencia-electron` | Serial profesional `TWRS-XXXX-XXXX-XXXX`, listas PRO/bloqueo con SHA-256 y bloqueo DevTools/ASAR. |
+| **`/proteger-freemium-electron`** | `/blindar-freemium` | Protección anti-bypass (`setContentProtection`, topes diarios, lease PRO en RAM, vencimiento mensual). |
+| **`/telemetria-freemium-dia1`** | `/bienvenida-freemium` | Paquete de bienvenida Día 1 (24h ampliadas sin marca) pasando a cuotas base Día 2+ con resumen en Sheets. |
+| **`/manual-visual`** | `/manual-con-capturas` | Genera Manual de Usuario (`.md` y `.docx`) con capturas reales de Electron anotadas con Pillow. |
 
 ---
 
-## 3. 🔍 Diagnóstico, Análisis & Estructura
+## 3. 🎬 Video, Reels 9:16, Streaming & Audio
 
 | Comando Principal | Alias Reconocidos | ¿Qué hace? |
 | :--- | :--- | :--- |
-| **`/que-hace`** | `/explicar` | Analiza cualquier proyecto desconocido, explica qué hace y genera automáticamente `QUE_HACE.txt`. |
-| **`/arbol`** | `/tree` | Genera un diagrama de árbol limpio del proyecto (sin node_modules/.git) en `ESTRUCTURA_PROYECTO.txt`. |
-| **`/anti-regresion`** | — | Protocolo de ingeniería de 4 leyes para evitar roturas o bucles de eventos al refactorizar. |
+| **`/estilos-subtitulos-reels`** | `/estilos-reels` | 8 estilos de Títulos (Hook) + 8 estilos de Subtítulos (1 palabra zoom, 1-2/3 palabras, karaoke `\kf`, 5 palabras) DOM + ASS/PIL. |
+| **`/overlay-reels-ass`** | `/exportar-reels-fiel` | Renderizado `9:16` fiel al simulador DOM con Pillow RGBA (emojis a color), ASS sin solapes y paneo anti-error `-22`. |
+| **`/layout-reels`** | `/plantillas-reels`, `/diseno-reels` | Conmutación de plantillas `9:16` (Clásico, Textos Arriba, Doble Video) sincronizada entre DOM y FFmpeg. |
+| **`/suite-reels`** | `/suite-reels-ia`, `/unificar-reels` | Suite completa de Reels/podcasts: Whisper/Gemini, Jump Cuts y editor visual `9:16` sobre FastAPI. |
+| **`/subtitulos-ia-contexto`** | `/whisper-gemini-clips` | Cola única Whisper con caché, aislamiento anti-mezcla entre clips y copys virales con Gemini. |
+| **`/clipping-en-vivo`** | `/subiclip-live`, `/clip-caliente` | Clipping en caliente (`F9`) de streams en directo con reencuadre `9:16` y Face Tracking. |
+| **`/buffer-rodante-hls`** | `/hls-rodante`, `/stream-sincronizado` | Streaming local en buffer rodante HLS con FFmpeg para sync 0ms y recorte de clips en 0.2s. |
+| **`/hls-sin-cortes`** | `/anti-freezing-hls`, `/streaming-sin-cortes` | Blindaje HLS en vivo (escritura atómica `temp_file`, keyframes alineados) contra congelamientos. |
+| **`/conmutar-clip-live`** | `/clip-a-live`, `/hls-mp4-switch` | Conmutación limpia sin pantallas negras entre MP4 local y HLS en vivo sobre el mismo `<video>`. |
+| **`/reproductores-sincronizados`** | `/dual-player-sync`, `/camara-autonoma` | Sincronización dual de reproductores HTML5 sin saltos (`playbackRate` Zero Seeks) + Steadicam 60 FPS. |
+| **`/paneo-dinamico`** | `/camara-manual`, `/paneo-camara` | Grabación y replay 60 FPS de trayectoria de encuadre manual (Modo Camarógrafo) + FFmpeg. |
+| **`/sincronizar-encuadre`** | `/paneo-exacto` | Sincronización de encuadre manual a nivel de fotograma entre HLS, visor DOM y FFmpeg vía RDP + `norm_x`. |
+| **`/cortar-silencios`** | `/jump-cuts`, `/auto-silence` | Detección y corte automático de silencios con FFmpeg mediante auto-calibración adaptativa. |
+| **`/extraer-fotogramas`** | `/fotogramas`, `/extractor-video` | Extracción masiva de fotogramas sin pérdida con FFmpeg y FastAPI (intervalos, escenas, galería). |
+| **`/editor-video-go`** | `/video-go`, `/motor-video-go` | Motor de edición de video en Go (Golang) con FFmpeg, worker pool concurrente y API REST. |
+| **`/espectro-audio`** | `/visualizador-audio`, `/matriz-led-audio` | Visualizadores de audio en tiempo real (FFT, Onda Podcast, Matriz LED 48 bandas, VFD, Oscilógrafo). |
+| **`/transmitir-audio`** | `/audio-pc`, `/soundcast` | Transmite audio de PC a celular por WiFi (WASAPI + WebSockets); variantes nativas `/soundcast-go` y `/soundcast-android`. |
+| **`/auto-reconexion`** | `/reconectar-stream`, `/reconnect-ws` | Patrones de auto-reconexión y tolerancia Wi-Fi para streaming y WebSockets en tiempo real. |
+| **`/zoom-video-scroll`** | `/zoom-video`, `/zoom-scroll` | Zoom focal con rueda del ratón y paneo por arrastre optimizado para GPUs integradas. |
+| **`/anti-estela`** | `/anti-ghosting` | Elimina estelas fantasma y tearing en animaciones DOM Chromium mediante capas GPU (`translateZ`). |
 
 ---
 
-## 4. 🎨 Frontend, DOM & Multimedia
+## 4. 🚀 Servidores, Lanzadores & GUI
 
 | Comando Principal | Alias Reconocidos | ¿Qué hace? |
 | :--- | :--- | :--- |
-| **`/cortar-silencios`** | `/jump-cuts`, `/auto-silence` | Detección y recorte automático de silencios y pausas muertas (Jump Cuts) en videos y podcasts con FFmpeg mediante auto-calibración adaptativa de decibelios y margen de seguridad anti-mutilación de palabras. |
-| **`/suite-reels`** | `/suite-reels-ia`, `/unificar-reels` | Suite completa de Reels y podcasts: transcripción semántica (Whisper/Vosk/Gemini), corte de silencios, subtítulos palabra por palabra (TikTok/Hormozi) y editor visual 9:16. |
-| **`/layout-reels`** | `/plantillas-reels`, `/diseno-reels` | Orquestación, conmutación dinámica y renderizado de plantillas y disposiciones 9:16 (Clásico vs Textos Arriba + Video Abajo) con sincronización simulador DOM y FFmpeg/PIL. |
-| **`/editor-video-go`** | `/video-go`, `/motor-video-go` | Motor de edición de video en Go (Golang) con FFmpeg, worker pool concurrente, API REST y UI web. |
-| **`/transmitir-audio`** | `/audio-pc`, `/soundcast` | Transmite el audio de la PC al celular en tiempo real por WiFi sin apps externas usando captura WASAPI y WebSockets. |
-| **`/anti-estela`** | `/anti-ghosting` | Elimina estelas fantasma y screen tearing en animaciones DOM Chromium aislando capas GPU (`translateZ`). |
-| **`/ventana-flotante`** | `/flotante` | Paneles flotantes arrastrables y acoplables a márgenes con persistencia en localStorage. |
-| **`/espectro-audio`** | `/visualizador-audio`, `/matriz-led-audio` | Suite de visualizadores de audio en tiempo real en Canvas (DAW Matriz LED de 48 bandas, VFD Ice White, VU clásico y Oscilógrafo temporal con scroll continuo) con Web Audio API, picos flotantes y paletas multitema. |
-| **`/zoom-video-scroll`** | `/zoom-video`, `/zoom-scroll` | Zoom focal interactivo con la rueda del ratón (Scroll), paneo por arrastre y restablecimiento instantáneo en video, 100% optimizado para GPUs integradas y CPUs livianas sin tarjeta gráfica dedicada. |
-| **`/conmutar-clip-live`** | `/clip-a-live`, `/hls-mp4-switch`, `/toggle-live-clip` | Conmutación limpia sin congelamientos ni pantallas negras entre clips grabados MP4 y streaming HLS en vivo en visores HTML5 video. |
-| **`/paneo-dinamico`** | `/camara-manual`, `/paneo-camara` | Registro continuo de encuadre manual (Modo Camarógrafo), replay a 60 FPS con filtro Steadicam, renderizado FFmpeg dinámico y protocolo anti-bloqueo de archivos en Windows. |
-| **`/reparar-downloader`**| `/fix-ytdlp` | Repara aplicaciones Next.js/Turbopack con yt-dlp/youtube-dl-exec (descargas infinitas o binarios vacíos). |
+| **`/lanzador`** | `/run`, `/arrancar` | Detecta el stack (Node, Vite, Next, Flask, FastAPI, Streamlit) y genera `iniciar.bat` con apertura automática. |
+| **`/lanzador-blindado`** | `/bat-blindado`, `/anti-cierre-bat` | Audita y repara `.bat` en Windows (CRLF `\r\n`, UTF-8, navegador no-bloqueante, anti-cierre). |
+| **`/verificar-lanzador`** | `/chequear-lanzador`, `/audit-lanzador` | Audita lanzadores existentes (`.bat`/`.sh`) y corrige apertura del navegador. |
+| **`/tutor-lanzador`** | `/aprender-lanzador`, `/tutor-run` | Genera `iniciar_tutor.bat` didáctico para aprender comandos de consola paso a paso. |
+| **`/clonar-repo`** | `/clonar`, `/clone-run` | Clona cualquier repo de GitHub, detecta su stack y genera `iniciar.bat` de 1 clic. |
+| **`/gui-dual`** | `/interfaz-dual` | Convierte scripts de Python en suites visuales con arquitectura dual (Flask + PyWebView). |
+| **`/ventana-flotante`** | `/flotante` | Paneles y ventanas flotantes arrastrables y acoplables a márgenes con `localStorage`. |
+| **`/alias-stream`** | `/stream-alias`, `/url-amigable` | Gestión de streams en vivo con alias amigables, modal 0ms y auto-detección de portapapeles. |
+| **`/reparar-downloader`** | `/fix-ytdlp` | Diagnostica y repara apps Next.js/Turbopack con `yt-dlp`/`youtube-dl-exec` y `pnpm`. |
 
 ---
 
-## 5. 🧹 Mantenimiento, Copias & Disco
+## 5. 📄 PDF, OCR & Sincronización en la Nube
 
 | Comando Principal | Alias Reconocidos | ¿Qué hace? |
 | :--- | :--- | :--- |
-| **`/limitar-cpu`** | `/eco-cpu`, `/control-nucleos`, `/cpu-threads` | Diagnostica, audita y limita el consumo de CPU en procesos de IA (Whisper, PyTorch) y renderizado con FFmpeg para evitar saturación al 100%, congelamientos de Windows y sobrecalentamiento. |
-| **`/sync-gui`** | `/sincronizador-gui`, `/sincronizador` | Sincronizador gráfico de carpetas y discos en C# con panel dual 50/50, Auto-Sync en tiempo real y explorador con drill-down. |
-| **`/copiar-proyecto`** | `/copiar` | Copia proyectos completos entre discos mostrando barra de progreso visual, velocidad y ETA en tiempo real. |
-| **`/liberar-disco`** | `/disco-100` | Diagnostica disco al 100%, mata procesos zombis en segundo plano y optimiza cuellos de botella HDD/USB. |
-| **`/limpiar`** | `/clean` | Elimina archivos temporales, cachés ocultas y carpetas `__pycache__` para aligerar el proyecto. |
+| **`/cortar-pdf`** | `/dividir-pdf`, `/pdf-splitter` | App visual para cortar, dividir y extraer páginas PDF con CustomTkinter, PyMuPDF y Pillow. |
+| **`/pdf-a-docx-ocr`** | `/pdf-ocr`, `/ocr-pdf` | Conversor PDF a Word (DOCX) con OCR nativo de Windows (`Windows.Media.Ocr`) y modo híbrido. |
+| **`/rclone-drive`** | `/rclone-gdrive`, `/google-drive-sync` | Sincronización diferencial y gestión multi-cuenta de Google Drive sin cliente oficial vía `rclone`. |
+| **`/sync-gui`** | `/sincronizador-gui`, `/sincronizador` | Sincronizador gráfico de carpetas y discos para Windows en C# WinForms con panel dual. |
 
 ---
 
-## 6. 🧠 Meta-Skills, Aprendizaje & Documentación
+## 6. 🔍 Diagnóstico, Rendimiento & Disco
 
 | Comando Principal | Alias Reconocidos | ¿Qué hace? |
 | :--- | :--- | :--- |
-| **`/auto-skill`** | `/autoskill` | Analiza el flujo técnico recién resuelto, crea automáticamente una nueva skill global y la respalda en GitHub. |
-| **`/sync-skills`** | `/backup-skills` | Sincroniza bidireccionalmente todas las skills con el repositorio remoto de GitHub. |
-| **`/armar-libro`** | `/libro` | Convierte soluciones técnicas y debates en capítulos de libro estructurados (Clase Charlada + Manual O'Reilly). |
-| **`/catalogo`** | `/skills`, `/menu-skills` | Muestra este índice estructurado clasificado por categorías y permite búsquedas temáticas. |
+| **`/que-hace`** | `/explicar` | Analiza cualquier proyecto, explica su funcionamiento y genera `QUE_HACE.txt`. |
+| **`/arbol`** | `/tree` | Genera un diagrama de árbol limpio del proyecto en `ESTRUCTURA_PROYECTO.txt`. |
+| **`/proponer-mejoras`** | `/mejoras`, `/auditar-mejoras` | Audita un proyecto y propone mejoras de alto impacto en UX, rendimiento y resiliencia. |
+| **`/anti-regresion`** | — | Protocolo de seguridad para evitar regresiones y bucles infinitos durante refactorizaciones. |
+| **`/limitar-cpu`** | `/eco-cpu`, `/control-nucleos` | Limita consumo de CPU en Whisper/PyTorch/FFmpeg para evitar saturación al 100%. |
+| **`/copiar-proyecto`** | `/copiar` | Copia proyectos entre discos mostrando progreso visual, velocidad y ETA. |
+| **`/liberar-disco`** | `/disco-100` | Diagnostica disco al 100%, termina procesos zombis y optimiza cuellos de botella. |
+| **`/limpiar`** | `/clean` | Elimina archivos temporales y cachés (`__pycache__`, `.tmp`). |
 
 ---
 
-## 7. 🚀 Distribución, Telemetría & Monetización
+## 7. 🧠 Meta-Skills & Documentación
 
 | Comando Principal | Alias Reconocidos | ¿Qué hace? |
 | :--- | :--- | :--- |
-| **`/distribuir-app`** | `/distribucion`, `/monetizar`, `/telemetria-menu` | Menú interactivo de 5 módulos: Telemetría a Google Sheets ($0), Freemium (3 clips/día + marcas de agua), Kill Switch/Licencias PRO en Gist, Suite Completa y Libros Técnicos en Word con diagramas incrustados. |
-| **`/ota-telemetria-electron`** | `/actualizaciones-ota`, `/fleet-telemetry`, `/telemetria-electron` | Telemetría de flota con Machine ID persistente en %APPDATA% y auto-actualizaciones silenciosas (OTA) con electron-builder. |
-| **`/kill-switch-electron`** | `/desactivar-remoto`, `/licencia-remota` | Sistema de desactivación remota, control de licencias y bloqueo selectivo por Machine ID con persistencia anti-bypass en Windows. |
-
----
-
-## 🎯 Guía Rápida: "¿Qué comando uso si quiero...?"
-
-- **...monetizar, poner límites diarios o medir el uso de mi app?** ➔ `/distribuir-app` o `/monetizar`
-- **...iniciar un servidor sin tocar la consola?** ➔ `/run` o `/lanzador`
-- **...entender qué hace una carpeta o proyecto nuevo?** ➔ `/que-hace` o `/explicar`
-- **...guardar y respaldar todo mi trabajo?** ➔ `/sync` o `/guardar`
-- **...copiar un proyecto pesado a mi disco externo?** ➔ `/copiar`
-- **...hacerle una interfaz gráfica a un script de Python?** ➔ `/gui-dual`
-- **...crear una nueva skill a partir de lo que hicimos?** ➔ `/auto-skill`
-- **...ver todo lo que tengo disponible?** ➔ `/catalogo`
+| **`/auto-skill`** | `/autoskill` | Analiza la conversación, crea automáticamente una nueva skill global y la respalda en GitHub. |
+| **`/sync-skills`** | `/backup-skills` | Sincroniza bidireccionalmente todas las skills globales con GitHub. |
+| **`/armar-libro`** | `/libro` | Transforma explicaciones y soluciones en capítulos duales `.md` y `.docx`. |
+| **`/catalogo`** | `/skills` | Muestra este catálogo por categorías (`/catalogo electron`, `/catalogo reels`, `/catalogo git`, etc.). |

@@ -1,6 +1,6 @@
 ﻿---
 name: catalogo
-description: Muestra el catálogo maestro clasificado de las skills organizadas en 6 familias funcionales con guía rápida. Alias: /skills
+description: Muestra el catálogo maestro clasificado de las skills organizadas en 7 categorías funcionales (incluyendo Electron, Multimedia/Reels, Git, PDF/Nube y Diagnóstico). Alias: /skills
 ---
 
 # /catalogo (/skills) - Catálogo Maestro de Herramientas de Antigravity
