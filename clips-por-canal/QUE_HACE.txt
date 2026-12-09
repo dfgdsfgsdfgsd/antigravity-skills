@@ -1,0 +1,20 @@
+================================================================================
+SKILL: /clips-por-canal (Alias: /filtrar-clips-canal)
+================================================================================
+
+¿QUÉ HACE?
+Organiza automáticamente los clips por transmisión o canal sin crear
+subcarpetas ni configuraciones extra:
+1. Hace obligatorio el nombre del canal al añadir una transmisión.
+2. Guarda stream_url y stream_alias en meta_<clipId>.json fusionando datos.
+3. Filtra automáticamente la bandeja al conectar/cambiar de URL y deja un
+   selector de respaldo ("Todos los canales" / canal específico).
+4. Exporta los reels con formato limpio: "Clip <N> - <Canal>.mp4".
+
+STACK COMPATIBLE:
+Electron + Node.js + Frontend DOM + Python (video_renderer.py)
+
+EJEMPLOS DE USO:
+- /clips-por-canal
+- "Organiza los clips por canal y nómbralos Clip N - Canal al exportar"
+================================================================================
