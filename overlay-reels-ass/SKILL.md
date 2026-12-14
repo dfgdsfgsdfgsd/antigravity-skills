@@ -99,6 +99,22 @@ Nunca generar cadenas recursivas `if(lt(t,...), ..., if(lt(t,...)))` cuando un u
 
 ---
 
+### Paso 4: Paridad 1:1 de Escala, Centrado Vertical y Posición con el Visor DOM
+
+Para que el video exportado (`1080×1920`) coincida visualmente con la vista previa del editor (~`235px` de ancho útil, escala `~4.6×`):
+
+1. **Tamaños de fuente calibrados al visor (`100%`):**
+   - **Título (`0.85rem` en CSS):** `txt_sz = round(64 * hook_scale)`, `em_sz = round(60 * hook_scale)` (tope `104px` / `98px`).
+   - **Subtítulos (`0.95rem` en CSS):** `font_sz = round(70 * sub_scale)` en ASS (`PlayResX: 1080`, `PlayResY: 1920`).
+2. **Centrado vertical real en mayúsculas + padding (`pad_x=44`, `pad_y=30`):**
+   - Medir la tinta real de mayúsculas planas con `draw.textbbox((0, 0), "HM", font=txt_font)` (`cap_top`, `cap_bot`) para eliminar el espacio muerto de descendentes (`g, j, p, q, y`) y de tildes (`Á`).
+   - Calcular `inked_h = max(0, len(lines) - 1) * line_h + max(20, cap_bot - cap_top)` (**nunca** `max(1, ...)` o añade una línea vacía extra en títulos de 1 línea).
+   - Dibujar iniciando en `cur_y = box_y + pad_y - cap_top` y usar sombra inferior discreta (`+5px`, `alpha * 0.42`) para que la caja abrace el texto con margen idéntico arriba y abajo.
+3. **Alineación vertical ASS (`MarginV`) vs CSS `bottom`:**
+   - Como `libass` (`Alignment=2`) mide `MarginV` hasta la línea base mientras CSS `bottom` mide hasta el borde exterior inferior de la caja, sumar **`+ 34px`** a `margin_v` (`round(((100 - sub_pos_y) / 100) * 1920) + 34`).
+
+---
+
 ## 🛡️ Protocolo Anti-Regresión
 
 1. **Escapado de ruta ASS en Windows:** convertir `\` a `/` y `:` a `\:` dentro de comillas simples (`ass='D\:/Ruta con espacios/archivo.ass'`).
