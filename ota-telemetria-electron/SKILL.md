@@ -227,5 +227,9 @@ Para que `electron-builder` genere el ejecutable NSIS y el archivo de control `l
    - Tanto la telemetría como el updater deben envolver sus llamadas HTTP en timeouts y capturar excepciones silenciosamente. Si el usuario está offline o sin internet, la aplicación debe arrancar y operar al 100%.
 3. **Watcher de Archivos en Desarrollo (`setupAutoReload`):**
    - Asegurarse de que el watcher ignore `dist/`, `telemetry_machine.json` y `telemetry_events.log` para evitar bucles infinitos de reinicio.
-4. **Instalación No Disruptiva:**
-   - `autoUpdater.autoInstallOnAppQuit = true` permite que la actualización se instale sola cuando el usuario decida cerrar el programa, sin interrumpir su trabajo.
+4. **Instalación No Disruptiva y Cierre Limpio (`quitAndInstall`):**
+   - `autoUpdater.autoInstallOnAppQuit = true` permite instalar al cerrar sin cortar el trabajo activo del usuario.
+   - Si el usuario pulsa "Actualizar ahora", detener primero procesos hijos (`FFmpeg`, `Python`) y cerrar servidores locales antes de invocar `autoUpdater.quitAndInstall(true, true)` (modo silencioso + relanzar), evitando que Windows demore o bloquee el cierre del proceso.
+   - Si el botón "Buscar actualizaciones" se presiona cuando ya hay una descarga en curso o lista, ignorar o mostrar el estado actual sin reiniciar la descarga desde cero.
+5. **Métricas de Preferencias de UI en Telemetría:**
+   - Incluir en el payload de exportación o heartbeat las preferencias activas (por ejemplo: fuente, estilo/color de título y subtítulos) para detectar qué estilos usan realmente los usuarios en producción.

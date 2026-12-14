@@ -57,16 +57,33 @@ mainWindow.webContents.on('context-menu', (event, params) => {
   else if (params.selectionText && params.selectionText.trim().length > 0) {
     menu.append(new MenuItem({ label: 'Copiar', role: 'copy' }));
     menu.append(new MenuItem({ label: 'Seleccionar todo', role: 'selectAll' }));
-  } 
-  // 3. Clic sobre área vacía de la ventana
-  else {
-    menu.append(new MenuItem({ label: 'Pegar', role: 'paste' }));
-    menu.append(new MenuItem({ label: 'Recargar', role: 'reload' }));
   }
 
-  // Desplegar menú nativo en las coordenadas del cursor
-  menu.popup({ window: mainWindow, x: params.x, y: params.y });
+  // Solo abrir menú si corresponde (evita mostrar "Pegar" sobre botones o áreas vacías)
+  if (menu.items.length > 0) {
+    menu.popup({ window: mainWindow, x: params.x, y: params.y });
+  }
 });
+```
+
+### Paso 3: Evitar Selección Accidental de Texto en la UI (`style.css`)
+En apps de escritorio Electron, arrastrar o hacer doble clic sobre botones y etiquetas no debe sombrear texto en azul como una página web:
+
+```css
+* {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+input,
+textarea,
+[contenteditable="true"],
+code,
+pre,
+.selectable-text {
+  user-select: text;
+  -webkit-user-select: text;
+}
 ```
 
 ---

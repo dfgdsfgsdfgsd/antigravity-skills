@@ -64,6 +64,13 @@ ffmpeg -version | Select-Object -First 2
 - Agrupar `state.transcriptWords` en `renderLiveSubtitleAtTime(t)` usando `SUBTITLE_PREVIEW_CFG` con los mismos `maxWords` y `maxChars` que Python.
 - Enviar `style: state.hookStyle` y `subtitleStyle: state.subtitleStyle` tanto en exportación individual como por lotes.
 
+### 6. Controles Independientes, Fuentes Embebidas y Vista Redes
+- **Desacoplar diseño de controles numéricos:** cambiar el diseño/color de subtítulos o títulos **no debe** sobrescribir el tamaño (`subSize` / `hookSize`) ni la cantidad de palabras (`1–5`), los cuales se controlan de forma independiente.
+- **Atributos independientes:** `Palabras (1–5)`, `Caja` + slider de `Opacidad (0–100%)`, `Mayúsculas`, `Cursiva`, `Zoom` y `Borde` mediante checkboxes compactos. En títulos, mantener el color de caja negro neutro mientras el color elegido aplica al texto/acento.
+- **Fuentes locales embebidas:** declarar `@font-face` en `style.css` apuntando a `assets/fonts/*.ttf` (`Montserrat`, `Anton`, `Bebas Neue`, `Poppins`, `Luckiest Guy`, etc.) y pasar el directorio de fuentes a `libass` en FFmpeg para coincidencia 1:1.
+- **Paneles flotantes con preview al hover:** permitir arrastrar los paneles de estilo (`Estilo de Título` / `Estilo de Subtítulos`) con botón `×` para cerrarlos, y previsualizar estilos en tiempo real al pasar el cursor (`mouseenter`) sobre la lista desplegable antes de confirmar con clic.
+- **Guía visual `Vista Redes` (TikTok / Instagram Reels):** botón toggle en el panel 9:16 que superpone una capa `pointer-events: none` (alternando entre interfaz real de TikTok —incluyendo barra inferior negra y `LIVE`— e Instagram Reels) para validar zonas seguras sin quemarse en el video exportado.
+
 ---
 
 ## ⚠️ Protocolo Anti-Regresión (Trampas Comunes)
@@ -72,6 +79,7 @@ ffmpeg -version | Select-Object -First 2
 2. **Desaparición tras cambiar estilo:** si los subtítulos ya están visibles al cambiar `#selectSubtitleStyle`, refrescar el contenido sin activar un `setTimeout` que llame a `applyGlobalSubtitleModeUI()` y los oculte cuando `globalSubtitleMode === "off"`.
 3. **Clips con transcripción previa en modo `off`:** al abrir un clip con `has_transcript === true`, cargar `trans_<id>.json` automáticamente aunque el modo global esté en `"off"` para que aparezcan los subtítulos, el botón `Regenerar Subtítulos` y `#subtitleStyleBox`.
 4. **Visibilidad contextual:** ocultar `#subtitleStyleBox` (`display: none`) hasta que el clip tenga palabras transcritas (`hasWords`), y deshabilitar/grisar controles de media y espectro cuando no haya stream ni clip activo.
+5. **No reabrir menú desplegable al cerrar o previsualizar:** restaurar el estilo previo en `mouseleave` si el usuario no hizo clic para confirmar.
 
 ---
 
