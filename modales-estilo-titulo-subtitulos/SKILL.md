@@ -37,7 +37,7 @@ Esta skill estandariza la interfaz flotante de diseño en tiempo real para **Tí
 - **Tamaño:** misma escala en ambos modales (`60%` a `180%`, valor inicial `80%`).
 - **Ancho:** slider `30%` a `100%` (`100%` = `calc(100% - 20px)`, es decir **10 px** de margen por lado), con `box-sizing: border-box`, `overflow-wrap: break-word` y auto-ajuste de fuente si una palabra larga supera el ancho de la caja.
 - **Caja + Opacidad:** al destildar `Caja`, deshabilitar el slider de opacidad (`disabled = true`, `opacity: 0.35`, `cursor: not-allowed`).
-- **Arrastre Vertical Centrado:** mantener `left: 50%` fijo al arrastrar Título o Subtítulo sobre el video para que nunca se descentren horizontalmente.
+- **Arrastre Vertical Centrado:** mantener `left: 50%` fijo al arrastrar Título o Subtítulo sobre el video para que nunca se descentren horizontalmente; mostrar `cursor: ns-resize` y un contorno discontinuo al pasar el mouse o arrastrar (`.overlay:hover, .overlay.dragging { outline: 1.5px dashed rgba(255, 235, 59, 0.85); outline-offset: 3px; }`, usando verde `rgba(0, 230, 118, 0.85)` en Subtítulos).
 - **Padding Simétrico:** evitar saltos de línea iniciales/finales dentro del HTML del overlay con `white-space: pre-line` para que el padding superior e inferior sean idénticos.
 
 ### 5. Estética Oscura de `vivo 3c` y Exportación Backend
